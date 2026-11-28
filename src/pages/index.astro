@@ -1,0 +1,134 @@
+---
+// Home page: HIPMI Kota Malang, kept short. Longer sections live on their own pages:
+// /tentang/ (organisasi + pengurus), /kegiatan/ (sorotan, agenda, berita, media sosial),
+// /direktori/ (direktori bisnis + kolaborasi), /anti-scam-usaha/ (SOP, alat acara, cara lapor).
+import HipmiPage from "../layouts/HipmiPage.astro";
+import { PACK, pack } from "../data/hipmi-pack.js";
+import { STEPS, PROGRAMS, NEWS, MEMBERSHIP, HIGHLIGHT } from "../data/hipmi.js";
+---
+<HipmiPage
+  title="HIPMI Kota Malang · Rumah Pengusaha Muda"
+  description="Himpunan Pengusaha Muda Indonesia Badan Pengurus Cabang Kota Malang: berjejaring, belajar, dan berkolaborasi. Termasuk program Anti-Scam Pengusaha bersama Satgas PASTI."
+>
+    <!-- HERO -->
+    <section class="hero" id="beranda" aria-labelledby="judul">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Rumah pengusaha muda Kota Malang</p>
+          <h1 id="judul">Langkah <span>Muda.</span><br /><span>Dampak</span> Nyata.</h1>
+          <p class="sub">Berjejaring, belajar, dan membangun kolaborasi untuk tumbuh bersama.</p>
+          <div class="hero-cta">
+            <a href="/tentang/" class="btn">Tentang HIPMI</a>
+            <a href="/#keanggotaan" class="link">Menjadi Anggota</a>
+          </div>
+        </div>
+        <!-- Highlight slideshow: Rakercab V photos from media coverage (manual, no autoplay) -->
+        <div class="hl" id="hl" role="region" aria-roledescription="carousel" aria-label={`Sorotan ${HIGHLIGHT.event}`}>
+          {HIGHLIGHT.slides.map((s, i) => (
+            <figure class="photo slide" data-i={i} hidden={i !== 0} aria-roledescription="slide" aria-label={`${i + 1} dari ${HIGHLIGHT.slides.length}`}>
+              <img src={s.img} width={s.w} height={s.h} alt={s.alt} {...(i === 0 ? { fetchpriority: "high" } : { loading: "lazy" })} />
+              <figcaption>
+                <p class="k">{HIGHLIGHT.event}</p>
+                <p class="t">{s.t}</p>
+                <p class="c">Foto: <a href={s.href} target="_blank" rel="noopener">{s.src}</a></p>
+              </figcaption>
+            </figure>
+          ))}
+          <div class="hl-ctrl">
+            <button type="button" class="hl-btn" id="hlPrev" aria-label="Foto sebelumnya">‹</button>
+            <span class="hl-count" id="hlCount" aria-live="polite">1 / {HIGHLIGHT.slides.length}</span>
+            <button type="button" class="hl-btn" id="hlNext" aria-label="Foto berikutnya">›</button>
+          </div>
+        </div>
+        <div class="grow">
+          <h2>Tumbuh bersama pengusaha muda.</h2>
+          <p class="lede">Dari koneksi, menjadi kolaborasi.</p>
+          <ol class="steps">
+            {STEPS.map((s, i) => (
+              <li><span class="n">{String(i + 1).padStart(2, "0")}</span><div><h3>{s.t}</h3><p>{s.d}</p></div></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="pale" id="program" aria-labelledby="programJudul">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><h2 id="programJudul">Program &amp; Ruang Bertumbuh.</h2><p class="lede">Geser untuk menjelajahi program.</p></div>
+          <div class="rail-nav">
+            <button class="btn btn-line btn-sm" type="button" id="railPrev" aria-controls="rail">Sebelumnya</button>
+            <button class="btn btn-line btn-sm" type="button" id="railNext" aria-controls="rail">Berikutnya</button>
+          </div>
+        </div>
+        <div class="rail reveal" id="rail" tabindex="0" aria-label="Daftar program">
+          {PROGRAMS.map((p) => p.highlight ? (
+            <a class="prog hl" href={p.href}>
+              <span class="badge">Program unggulan</span>
+              <div class="in"><p class="tag">{p.tag}</p><h3>{p.t}</h3><p>{p.d}</p><span class="go">Lihat program</span></div>
+            </a>
+          ) : (
+            <article class="prog">
+              <img src={p.img} alt={p.t} width="640" height="800" loading="lazy" />
+              <div class="in"><p class="tag">{p.tag}</p><h3>{p.t}</h3><p>{p.d}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ANTI-SCAM PROGRAM -->
+    <section id="antiscam" aria-labelledby="scamJudul">
+      <div class="wrap">
+        <div class="scam-intro reveal">
+          <div>
+            <span class="badge">Program unggulan · bersama Satgas PASTI</span>
+            <h2 id="scamJudul">Anti-Scam untuk Pengusaha.</h2>
+          </div>
+          <div>
+            <p class="sub">Invoice dengan rekening palsu, PO raksasa yang minta "biaya vendor", modal kilat yang minta kode OTP. Latih refleks tim usahamu lewat {pack.length} telepon penipu yang mengincar pengusaha. Sekitar 1 menit per telepon, tanpa daftar akun.</p>
+            <div class="cta">
+              <a href={`/game/?pack=${PACK}`} class="btn">Main {pack.length} telepon pengusaha</a>
+              <a href="/anti-scam-usaha/#lapor" class="btn btn-line">Cara lapor kalau sudah kena</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="pick-hint reveal">Ada juga <b>SOP anti-penipuan</b> untuk dicek bersama tim, mode kelas, ranking acara, dan cara lapor. <a class="link" href="/anti-scam-usaha/">Buka halaman Anti-Scam Usaha</a></p>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="berita" aria-labelledby="beritaJudul">
+      <div class="wrap">
+        <div class="sec-head reveal"><div><h2 id="beritaJudul">Kabar HIPMI.</h2><p class="lede">Dari liputan media terbaru.</p></div><a href="/kegiatan/" class="btn btn-line">Semua kegiatan &amp; liputan</a></div>
+        <div class="news reveal">
+          {NEWS.map((n) => (
+            <article class="post">
+              <img src={n.img} alt="" width="1600" height="900" loading="lazy" />
+              <p class="credit">Foto: {n.src}</p>
+              <p class="k">{n.cat} · {n.date}</p>
+              <h3>{n.t}</h3>
+              <p>{n.d}</p>
+              <a class="link" href={n.href} target="_blank" rel="noopener">Baca di {n.src}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP -->
+    <section id="keanggotaan" aria-labelledby="anggotaJudul">
+      <div class="wrap member">
+        <div class="reveal">
+          <p class="eyebrow">Tumbuh bersama HIPMI</p>
+          <h2 id="anggotaJudul">Koneksi yang<br /><span>membuka kesempatan.</span></h2>
+          <a href="#kontak" class="btn">Gabung HIPMI Kota Malang</a>
+        </div>
+        <ol class="reveal">
+          {MEMBERSHIP.map((m, i) => <li><span class="n">{String(i + 1).padStart(2, "0")}</span><div><h3>{m.t}</h3><p>{m.d}</p></div></li>)}
+        </ol>
+      </div>
+    </section>
+</HipmiPage>

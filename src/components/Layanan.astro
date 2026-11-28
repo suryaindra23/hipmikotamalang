@@ -1,0 +1,43 @@
+---
+// Victim support services. Fill the partner data in src/data/services.js.
+import { SERVICES, SERVICE_LABELS } from "../data/services.js";
+---
+<section id="layanan" aria-labelledby="layananJudul">
+  <div class="wrap">
+    <h2 id="layananJudul" class="sec-title reveal">Layanan Pendampingan Korban</h2>
+    <p class="sec-sub reveal">Kehilangan uang karena penipuan bisa berdampak pada urusan hukum dan juga kesehatan mental. Kamu tidak harus menghadapinya sendirian.</p>
+    <div class="svc-grid">
+      {SERVICES.map((s) => (
+        <article class="svc reveal" id={`svc-${s.id}`}>
+          <div class="svc-head">
+            <span class="svc-ic" aria-hidden="true" set:html={s.icon} />
+            <div>
+              <h3>{s.title}</h3>
+              <p class="svc-prov">{s.provider ? `bersama ${s.provider}` : "Psikolog mitra: menunggu konfirmasi"}</p>
+            </div>
+          </div>
+          <p class="svc-intro">{s.intro}</p>
+          <ul class="svc-topics">{s.topics.map((t) => <li>{t}</li>)}</ul>
+          <dl class="svc-dl">
+            {Object.entries(SERVICE_LABELS).map(([k, label]) => (
+              <div>
+                <dt>{label}</dt>
+                {s.details[k] ? <dd>{s.details[k]}</dd> : <dd class="tbd">Menunggu konfirmasi</dd>}
+              </div>
+            ))}
+          </dl>
+          {s.urgent && <p class="svc-urgent">{s.urgent} <a href="tel:112">Telepon 112</a></p>}
+          <div class="svc-cta">
+            {s.contact.href
+              ? <a class="btn" href={s.contact.href} target="_blank" rel="noopener">{s.contact.label}</a>
+              : <>
+                  <button class="btn" type="button" disabled aria-describedby={`svc-${s.id}-soon`}>{s.contact.label}</button>
+                  <span class="soon" id={`svc-${s.id}-soon`}>Segera tersedia</span>
+                </>}
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="svc-note">Detail layanan, jadwal, dan kontak masih menunggu konfirmasi mitra. Tombol akan aktif setelah datanya tersedia.</p>
+  </div>
+</section>

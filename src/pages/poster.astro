@@ -1,0 +1,132 @@
+---
+// Printable A4 poster with a QR code to the simulator.
+import Base from "../layouts/Base.astro";
+import { SCENARIOS } from "../data/scenarios.js";
+import "../styles/landing.css";
+---
+<Base title="Poster QR · Scam Call Simulator" fonts="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" noindex>
+  <style is:global>
+    .setup { background: var(--grey); padding: 28px 0; }
+    .setup h1 { font-size: 26px; color: var(--red); }
+    .setup p { color: var(--muted); margin-top: 6px; max-width: 70ch; }
+    .setup form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 18px; }
+    .setup label { display: block; font-weight: 600; font-size: 14px; color: var(--black); margin-bottom: 6px; }
+    .setup input { min-width: min(520px, 100%); min-height: 46px; font: 500 15px var(--font); padding: 10px 12px; border: 1px solid #BDBDBD; border-radius: 8px; }
+    .setup input:focus-visible { outline: 3px solid var(--red); outline-offset: 1px; }
+    .warn { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--red); }
+    .warn[hidden] { display: none; }
+    /* A4 portrait poster */
+    .sheet { width: 210mm; min-height: 297mm; margin: 32px auto; background: var(--white); box-shadow: 0 4px 24px rgba(0,0,0,.12); display: flex; flex-direction: column; overflow: hidden; }
+    .p-top { background: radial-gradient(120% 140% at 85% 20%, #C9323D 0%, var(--red) 35%, var(--red-dark) 70%, var(--red-deep) 100%); color: var(--white); padding: 18mm 16mm 14mm; }
+    .p-top .kick { font-weight: 700; font-size: 13pt; }
+    .p-top h2 { color: var(--white); font-size: 34pt; font-weight: 800; line-height: 1.1; margin-top: 4mm; }
+    .p-top p { font-size: 13pt; margin-top: 5mm; max-width: 140mm; }
+    .p-mid { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; padding: 12mm 16mm; align-items: center; }
+    .qr { border: 2px solid var(--line); border-radius: 6mm; padding: 6mm; text-align: center; }
+    .qr #qrcode { display: grid; place-items: center; }
+    .qr #qrcode img, .qr #qrcode canvas { width: 62mm !important; height: 62mm !important; }
+    .qr .scan { font-weight: 800; font-size: 15pt; color: var(--red); margin-top: 4mm; }
+    .qr .url { font-size: 9pt; color: var(--muted); word-break: break-all; margin-top: 2mm; }
+    .steps-p { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 5mm; }
+    .steps-p li { counter-increment: s; display: grid; grid-template-columns: 10mm 1fr; gap: 4mm; font-size: 12pt; color: var(--black); }
+    .steps-p li::before { content: counter(s); width: 10mm; height: 10mm; border-radius: 50%; background: var(--red); color: var(--white); display: grid; place-items: center; font-weight: 800; }
+    .steps-p b { display: block; }
+    .p-guides { display: flex; gap: 6mm; padding: 0 16mm 10mm; }
+    .p-guides div { flex: 1; display: flex; gap: 4mm; align-items: center; background: var(--grey); border-radius: 4mm; padding: 4mm; }
+    .p-guides img { width: 18mm; height: 18mm; border-radius: 50%; object-fit: cover; }
+    .p-guides b { display: block; font-size: 11pt; color: var(--black); }
+    .p-guides span { font-size: 9pt; color: var(--muted); }
+    .p-foot { margin-top: auto; background: var(--charcoal); color: var(--white); padding: 7mm 16mm; display: flex; justify-content: space-between; gap: 6mm; font-size: 11pt; }
+    .p-foot b { color: var(--white); }
+    .p-bar { background: var(--red); color: var(--white); font-size: 8.5pt; padding: 3mm 16mm; }
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .sheet { margin: 0; box-shadow: none; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    @media (max-width: 860px) { .sheet { transform-origin: top left; } }
+  </style>
+<header class="nav no-print">
+  <nav class="wrap" aria-label="Navigasi">
+    <a href="/" class="brand"><span class="brand-txt"><b>Anti-Scam Generation</b><span>Poster QR untuk acara</span></span></a>
+    <div class="nav-links" style="display:flex"><a href="/">Kembali ke beranda</a></div>
+  </nav>
+</header>
+
+<main id="konten">
+  <section class="setup no-print" aria-labelledby="setupT">
+    <div class="wrap">
+      <h1 id="setupT">Poster QR siap cetak (A4)</h1>
+      <p>Isi alamat simulator yang sudah online, lalu cetak. Untuk acara dengan proyektor, centang mode kelas supaya QR langsung membuka mode itu.</p>
+      <form id="qrForm">
+        <div><label for="qrUrl">Alamat simulator</label><input id="qrUrl" type="url" required></div>
+        <label style="display:flex;gap:8px;align-items:center;min-height:46px;margin:0"><input type="checkbox" id="qrKelas" style="min-width:0;width:20px;height:20px;accent-color:var(--red)"> Buka mode kelas</label>
+        <button class="btn" type="submit">Perbarui QR</button>
+        <button class="btn btn-outline" type="button" id="printBtn">Cetak poster</button>
+      </form>
+      <p class="warn" id="warn" hidden>Alamat ini masih lokal (localhost), jadi tidak bisa dibuka dari HP peserta. Ganti dengan alamat setelah website dipasang online.</p>
+      <p class="warn" id="qrErr" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <article class="sheet" aria-label="Pratinjau poster">
+    <div class="p-top">
+      <p class="kick">Anti-Scam Generation by HIPMI</p>
+      <h2>Bisakah kamu lolos dari {SCENARIOS.length} telepon penipu?</h2>
+      <p>Latihan menghadapi fake call, investasi bodong, pinjol ilegal, deepfake, dan modus lain yang paling sering dilaporkan. Sekitar 1 menit per telepon, tanpa daftar akun.</p>
+    </div>
+    <div class="p-mid">
+      <div class="qr">
+        <div id="qrcode" aria-label="Kode QR menuju simulator"></div>
+        <p class="scan">Pindai untuk main</p>
+        <p class="url" id="qrText"></p>
+      </div>
+      <ol class="steps-p">
+        <li><span><b>Angkat telepon</b>Dengarkan skrip penipu.</span></li>
+        <li><span><b>Tandai red flag</b>Kenali kalimat yang mencurigakan.</span></li>
+        <li><span><b>Ambil keputusan</b>Selamatkan saldomu di bawah tekanan waktu.</span></li>
+        <li><span><b>Belajar lapor</b>Susun langkah darurat sebelum golden time 12 jam habis.</span></li>
+      </ol>
+    </div>
+    <div class="p-guides">
+      <div><img src="/assets/char/hudiyanto.jpg" width="512" height="512" alt="Pak Hudiyanto"><span><b>Pak Hudiyanto</b>Host simulator</span></div>
+      <div><img src="/assets/char/farid.jpg" width="512" height="512" alt="Pak Farid Falatehan"><span><b>Pak Farid Falatehan</b>Mentor evaluasi</span></div>
+    </div>
+    <div class="p-foot">
+      <span>Tertipu sungguhan? Lapor di <b>iasc.ojk.go.id</b></span>
+      <span>Kontak OJK <b>157</b> · WA <b>081 157 157 157</b></span>
+    </div>
+    <div class="p-bar">Prototipe kampanye Anti-Scam Generation · bukan materi resmi OJK sebelum disetujui</div>
+  </article>
+</main>
+
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $("qrUrl");
+  // ?pack=usaha (from the HIPMI page) points the QR at the business-owner scenario pack
+  var pack = new URLSearchParams(location.search).get("pack");
+  var start = new URL("/game/", location.href);
+  if (pack) start.searchParams.set("pack", pack);
+  input.value = start.href;
+  function draw() {
+    var url = input.value.trim();
+    $("qrErr").hidden = true;
+    try { new URL(url); } catch (e) { $("qrErr").textContent = "Alamat tidak valid. Contoh: https://domainmu.id/game/"; $("qrErr").hidden = false; return; }
+    if ($("qrKelas").checked) { var u = new URL(url); u.searchParams.set("mode", "kelas"); url = u.href; }
+    $("warn").hidden = !/localhost|127\.0\.0\.1/.test(url);
+    $("qrText").textContent = url;
+    var box = $("qrcode"); box.innerHTML = "";
+    if (!window.QRCode) { $("qrErr").textContent = "Pembuat QR gagal dimuat (perlu koneksi internet). Muat ulang halaman."; $("qrErr").hidden = false; return; }
+    new QRCode(box, { text: url, width: 512, height: 512, colorDark: "#111111", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+  }
+  $("qrForm").addEventListener("submit", function (e) { e.preventDefault(); draw(); });
+  $("qrKelas").addEventListener("change", draw);
+  $("printBtn").addEventListener("click", function () { window.print(); });
+  draw();
+})();
+  </script>
+</Base>

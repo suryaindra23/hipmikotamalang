@@ -1,0 +1,40 @@
+---
+// Shared HTML shell for every page.
+interface Props {
+  title: string;
+  description?: string;
+  fonts: string;          // Google Fonts css2 URL for this page
+  noindex?: boolean;
+  icon?: "hipmi" | "asg";  // tab icon: HIPMI logo (default) or Anti-Scam Generation mark
+}
+const { title, description, fonts, noindex = false, icon = "hipmi" } = Astro.props;
+const ICONS = {
+  hipmi: { s32: "/favicon-32.png", s192: "/icon-192.png", apple: "/apple-touch-icon.png" },
+  asg: { s32: "/asg-favicon-32.png", s192: "/asg-icon-192.png", apple: "/asg-apple-touch-icon.png" },
+};
+const ic = ICONS[icon];
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && !noindex && <link rel="canonical" href={canonical} />}
+    <!-- Browser tab / home-screen icon -->
+    <link rel="icon" type="image/png" sizes="32x32" href={ic.s32} />
+    <link rel="icon" type="image/png" sizes="192x192" href={ic.s192} />
+    <link rel="apple-touch-icon" href={ic.apple} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href={fonts} rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

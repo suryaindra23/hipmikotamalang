@@ -1,0 +1,92 @@
+---
+import HipmiPage from "../layouts/HipmiPage.astro";
+import { OJK_COLLAB } from "../data/hipmi.js";
+import { PACK, pack, rows, total } from "../data/hipmi-pack.js";
+const SOP = [
+  ["Verifikasi setiap perubahan rekening", "Telepon balik supplier lewat kontak lama, bukan nomor yang mengabarkan perubahan."],
+  ["Nama rekening = nama perusahaan", "Tolak invoice yang rekening tujuannya atas nama pribadi."],
+  ["Dua orang untuk transfer besar", "Transfer ke rekening baru butuh persetujuan pemilik dan satu orang lain."],
+  ["Jangan bayar untuk dibayar", "Pembeli sungguhan tidak meminta biaya registrasi vendor, sertifikasi, atau pajak di muka."],
+  ["Cek domain email pembeli", "PO dari email gratisan atau dokumen yang tidak bisa dicek patut dicurigai."],
+  ["Pembiayaan hanya dari lembaga berizin", "Cek legalitas ke Kontak OJK 157 sebelum memberikan data usaha."],
+  ["OTP dan akses m-banking usaha tidak dibagikan", "Termasuk ke karyawan, \"petugas bank\", atau \"konsultan\"."],
+  ["Karyawan kasir dan admin ikut berlatih", "Penipu sering menelepon staf, bukan pemilik. Ajak mereka main simulator ini."]
+];
+---
+<HipmiPage title="Anti-Scam Usaha · HIPMI Kota Malang" description="Program Anti-Scam untuk Pengusaha bersama Satgas PASTI: simulator telepon penipu, SOP anti-penipuan, alat acara, dan cara lapor." current="antiscam" heading="Anti-Scam untuk Pengusaha" intro="Program unggulan bersama Satgas PASTI: latih refleks tim, cek SOP usaha, dan tahu ke mana harus lapor.">
+    <section class="scam-top">
+      <div class="wrap"><div class="cta"><a href={`/game/?pack=${PACK}`} class="btn">Main {pack.length} telepon pengusaha</a><a href="#lapor" class="btn btn-line">Cara lapor kalau sudah kena</a></div></div>
+    </section>
+
+    <!-- SOP: business readiness check (own section) -->
+    <section class="sop-sec" id="sop" aria-labelledby="sopJudul">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">Cek kesiapan usaha</p>
+            <h2 id="sopJudul" style="margin-top:10px">SOP anti-penipuan untuk usaha.</h2>
+            <p class="lede">Delapan kebiasaan sederhana yang menutup celah paling sering dipakai penipu. Centang yang sudah berjalan di usahamu.</p>
+          </div>
+          <button type="button" class="btn btn-line btn-sm" id="sopReset" hidden>Ulangi dari awal</button>
+        </div>
+        <div class="sop-wrap">
+          <div class="score reveal" aria-live="polite">
+            <div class="ring" id="sopScore">0/{SOP.length}</div>
+            <div>
+              <h3 id="sopTitle">Seberapa siap usahamu?</h3>
+              <p id="sopText">Centang kebiasaan yang sudah berjalan di usahamu. Hasilnya hanya tampil di perangkat ini.</p>
+              <div class="sop-bar" aria-hidden="true"><i id="sopBar"></i></div>
+            </div>
+            <button type="button" class="btn sop-toggle" id="sopToggle" aria-expanded="false" aria-controls="sopList">Mulai cek {SOP.length} kebiasaan</button>
+          </div>
+          <fieldset class="sop-list" id="sopList" hidden>
+            <legend class="sr">Kebiasaan anti-penipuan</legend>
+            {SOP.map(([t, d], i) => (
+              <label class="sop-item" for={`sop-${i}`}>
+                <input type="checkbox" class="sop-cb" id={`sop-${i}`} />
+                <span><span class="sop-n">{String(i + 1).padStart(2, "0")}</span><b>{t}</b><span>{d}</span></span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <section id="antiscam" aria-labelledby="scamJudul">
+      <div class="wrap">
+        <h2 id="scamJudul" class="sr">Simulator dan alat acara</h2>
+        <a class="collab reveal" href={OJK_COLLAB.href} target="_blank" rel="noopener">
+          <img src={OJK_COLLAB.img} width={OJK_COLLAB.w} height={OJK_COLLAB.h} alt={OJK_COLLAB.alt} loading="lazy" />
+          <span class="txt">
+            <span class="eyebrow">Kabar terkait · {OJK_COLLAB.src}, {OJK_COLLAB.date}</span>
+            <span class="t">{OJK_COLLAB.t}</span>
+            <span class="go">Baca beritanya</span>
+          </span>
+        </a>
+
+        <p class="pick-hint reveal">{rows.length} telepon latihan, total {total} dipertaruhkan dalam simulasi. Pilih satu lewat menu <b>Latihan</b> di atas, atau main semuanya sekaligus.</p>
+
+        <div class="tools">
+          <div class="tool reveal"><h3>Mode kelas di proyektor</h3><p>Untuk rapat anggota atau kelas bisnis: peserta voting A/B/C dan berteriak "Red flag!" bersama. Timer dimatikan supaya ada diskusi.</p><a class="link" href={`/game/?pack=${PACK}&mode=kelas`}>Buka mode kelas</a></div>
+          <div class="tool reveal"><h3>Ranking live saat acara</h3><p>Peserta main di HP masing-masing, skornya langsung tampil berurutan di layar proyektor.</p><a class="link" href="/acara/">Siapkan papan ranking</a></div>
+          <div class="tool reveal"><h3>Poster QR untuk acara</h3><p>Cetak poster A4 berisi QR. Peserta bisa bermain di HP sambil menunggu acara dimulai.</p><a class="link" href={`/poster/?pack=${PACK}`}>Siapkan poster</a></div>
+          <div class="tool reveal"><h3>Bahas hasilnya bersama</h3><p>Dashboard anonim menunjukkan modus yang paling sering menjebak peserta.</p><a class="link" href="/dashboard/">Lihat dashboard</a></div>
+        </div>
+
+        <div class="guide reveal">
+          <img src="/assets/char/farid-full.jpg" width="900" height="1351" alt="Ilustrasi 3D Pak Farid Falatehan berkemeja putih dan berpeci, tersenyum" loading="lazy" />
+          <div>
+            <p class="eyebrow">Didampingi Kepala OJK Malang</p>
+            <p class="say">"Kalau terlanjur transfer, jangan malu. Hubungi bank, simpan bukti, lalu lapor secepatnya."</p>
+            <p style="font-size:14px;color:var(--muted)"><b style="color:var(--ink)">Pak Farid Falatehan</b> membahas setiap telepon dan memandu simulasi lapor. Pak Hudiyanto dari Satgas PASTI memberi petunjuk saat pemain ditekan.</p>
+            <p class="note" style="margin-top:10px">Kutipan di atas adalah dialog karakter dalam simulator, bukan pernyataan resmi.</p>
+          </div>
+          <div class="report" id="lapor">
+            <div class="rep"><span class="when">Uang sudah terkirim</span><b>Lapor ke IASC</b><p>Hubungi bank dulu, lalu lapor. 12 jam pertama paling menentukan.</p><a class="link" href="https://iasc.ojk.go.id" target="_blank" rel="noopener">iasc.ojk.go.id</a></div>
+            <div class="rep"><span class="when">Ditawari pinjaman/investasi ilegal</span><b>Adukan ke Satgas PASTI</b><p>Satu laporan untuk satu entitas, sertakan bukti.</p><a class="link" href="https://sipasti.ojk.go.id/form/laporan-pengaduan" target="_blank" rel="noopener">Formulir SIPASTI</a></div>
+            <p style="font-size:13px;color:var(--muted)">Kontak OJK <a href="tel:157" style="color:var(--blue);font-weight:700">157</a> · WhatsApp 081-157-157-157</p>
+          </div>
+        </div>
+      </div>
+    </section>
+</HipmiPage>

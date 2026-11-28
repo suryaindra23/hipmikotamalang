@@ -1,0 +1,88 @@
+---
+import HipmiPage from "../layouts/HipmiPage.astro";
+import { HIGHLIGHT, COVERAGE, AGENDA, AGENDA_CATS, NEWS, INSTAGRAM, YOUTUBE } from "../data/hipmi.js";
+---
+<HipmiPage title="Kegiatan & Berita · HIPMI Kota Malang" description="Sorotan Rakercab V, agenda, kabar media, dan media sosial HIPMI Kota Malang." current="kegiatan" heading="Kegiatan & Berita" intro="Sorotan acara terbaru, agenda, liputan media, dan media sosial.">
+    <!-- SOROTAN: Rakercab V coverage -->
+    <section id="sorotan" aria-labelledby="sorotanJudul">
+      <div class="wrap spot">
+        <div class="spot-photos reveal">
+          <img class="a" src="/assets/hipmi/rakercab/foto-bersama.jpg" width="1600" height="900" alt="Foto bersama pengurus dan tamu Rakercab V HIPMI Kota Malang" loading="lazy" />
+          <img class="b" src="/assets/hipmi/rakercab/penyerahan-plakat.jpg" width="1600" height="900" alt="Penyerahan plakat Lead to Impact" loading="lazy" />
+          <img class="c" src="/assets/hipmi/rakercab/pembukaan-gong.jpg" width="990" height="658" alt="Pemukulan gong pembukaan Rakercab V" loading="lazy" />
+          <p class="spot-credit">Foto: Suara Pancasila, Posmo News, Kabar Karya</p>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Sorotan · {HIGHLIGHT.date}</p>
+          <h2 id="sorotanJudul">Rakercab V &amp; Forbiscab: Lead to Impact.</h2>
+          <p class="lede">Rapat Kerja Cabang V dan Forum Bisnis Cabang HIPMI Kota Malang diliput oleh {COVERAGE.length} media.</p>
+          <ul class="coverage">
+            {COVERAGE.map((c) => (
+              <li><a href={c.href} target="_blank" rel="noopener"><span class="src">{c.src}</span><span class="t">{c.t}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDA -->
+    <section class="pale" id="agenda" aria-labelledby="agendaJudul">
+      <div class="wrap">
+        <div class="sec-head reveal"><div><h2 id="agendaJudul">Ruang Bertemu.</h2><p class="lede">Agenda di bawah masih contoh dari konsep halaman. <span class="sample">contoh</span></p></div></div>
+        <div class="tabs reveal" role="group" aria-label="Saring kegiatan">
+          {AGENDA_CATS.map(([v, l], i) => <button class="tab" type="button" data-cat={v} aria-pressed={i === 0 ? "true" : "false"}>{l}</button>)}
+        </div>
+        <div class="agenda reveal" id="agendaList">
+          {AGENDA.map((e) => (
+            <article class="ev" data-cat={e.cat}>
+              <p class="date">{e.month}{e.day}</p>
+              <p class="cat">{e.cat}{e.sample && <> · <span class="sample">contoh</span></>}</p>
+              <h3>{e.t}</h3>
+              <p class="time">{e.time}</p>
+            </article>
+          ))}
+        </div>
+        <p class="empty-note" id="agendaEmpty" hidden>Belum ada kegiatan di kategori ini.</p>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="berita" aria-labelledby="beritaJudul">
+      <div class="wrap">
+        <div class="sec-head reveal"><div><h2 id="beritaJudul">Kabar HIPMI.</h2><p class="lede">Dari liputan media terbaru.</p></div></div>
+        <div class="news reveal">
+          {NEWS.map((n) => (
+            <article class="post">
+              <img src={n.img} alt="" width="1600" height="900" loading="lazy" />
+              <p class="credit">Foto: {n.src}</p>
+              <p class="k">{n.cat} · {n.date}</p>
+              <h3>{n.t}</h3>
+              <p>{n.d}</p>
+              <a class="link" href={n.href} target="_blank" rel="noopener">Baca di {n.src}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL -->
+    <section class="pale" id="media-sosial" aria-labelledby="sosmedJudul">
+      <div class="wrap">
+        <div class="sec-head reveal"><div><h2 id="sosmedJudul">Cerita yang terus bergerak.</h2></div><a class="btn btn-line" href={INSTAGRAM.profile} target="_blank" rel="noopener">Ikuti Instagram</a></div>
+        <div class="social reveal">
+          <div>
+            <h3>Instagram</h3><p class="lede">{INSTAGRAM.posts.length} postingan pilihan</p>
+            <div class="posts">
+              {INSTAGRAM.posts.map((p) => <a class="ig" href={p.href} target="_blank" rel="noopener"><span class="k">Instagram · {p.date}</span><b>Lihat di Instagram</b></a>)}
+            </div>
+          </div>
+          <div>
+            <h3>YouTube · HIPMI TV</h3><p class="lede">@hipmi_tv · BPP HIPMI · <a class="link" style="padding:0" href={YOUTUBE.channel} target="_blank" rel="noopener">Lihat channel</a></p>
+            <ul class="yt">
+              {YOUTUBE.videos.map((v) => <li><a href={v.href} target="_blank" rel="noopener"><b>{v.t}</b><span>Tonton</span></a></li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+</HipmiPage>

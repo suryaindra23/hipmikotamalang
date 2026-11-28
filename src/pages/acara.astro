@@ -1,0 +1,37 @@
+---
+// Ranking live untuk acara onsite: starts /ranking/?event=KODE.
+import AsgPage from "../layouts/AsgPage.astro";
+import Acara from "../components/Acara.astro";
+---
+<AsgPage
+  title="Ranking Live untuk Acara · Anti-Scam Generation"
+  description="Peserta main Scam Call Simulator di HP masing-masing, skornya tampil live di layar proyektor. Buat kode acara dan mulai dalam satu menit."
+  current="acara"
+>
+  <Acara />
+
+  <section aria-labelledby="tipsJudul">
+    <div class="wrap">
+      <h2 id="tipsJudul" class="sec-title reveal">Tips untuk Panitia</h2>
+      <p class="sec-sub reveal">Hal kecil yang membuat sesi ranking berjalan lancar.</p>
+      <div class="tips-grid">
+        <div class="tip-card reveal">
+          <h3>Pilih paket sesuai waktu</h3>
+          <p>Paket Pengusaha (6 telepon) selesai sekitar 6–8 menit. Paket Lengkap (12 telepon) sekitar 12–15 menit. Umumkan batas waktu sebelum mulai.</p>
+        </div>
+        <div class="tip-card reveal">
+          <h3>Layar penuh dan moderasi</h3>
+          <p>Tekan "Layar penuh" di papan ranking. Kalau ada nama yang tidak pantas, tekan "Moderasi" lalu sembunyikan barisnya.</p>
+        </div>
+        <div class="tip-card reveal">
+          <h3>Main bersama di satu layar</h3>
+          <p>Untuk kelas tanpa HP, pakai mode kelas: voting A/B/C dengan angkat tangan, timer dimatikan. <a href="/game/?mode=kelas">Buka mode kelas</a></p>
+        </div>
+        <div class="tip-card reveal">
+          <h3>Siapkan QR cetak</h3>
+          <p>QR di layar bisa terlalu jauh untuk peserta di belakang. Cetak poster A4 dan tempel di meja. <a href="/poster/">Cetak poster QR</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</AsgPage>

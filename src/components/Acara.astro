@@ -1,0 +1,73 @@
+---
+// "Main bareng di acara": starts a live leaderboard (/ranking/?event=KODE) for onsite events.
+---
+<section id="acara" class="acara" aria-labelledby="acaraJudul">
+  <div class="wrap acara-grid">
+    <div class="reveal">
+      <p class="crumb"><a href="/anti-scam-generation/">Anti-Scam Generation</a> / Ranking acara</p>
+      <p class="acara-kick">Untuk acara, seminar, dan kelas</p>
+      <h1 id="acaraJudul" class="sec-title">Adu Refleks Bareng: Ranking Live di Proyektor</h1>
+      <p class="sec-sub">Peserta scan QR dan bermain di HP masing-masing. Skor langsung muncul berurutan di layar, jadi satu ruangan bisa berlomba siapa yang paling sulit ditipu.</p>
+      <ol class="acara-steps">
+        <li><b>1</b><span><strong>Buat kode acara</strong> di bawah, lalu buka papan ranking di laptop proyektor.</span></li>
+        <li><b>2</b><span><strong>Peserta scan QR</strong> di layar, isi nama panggilan, dan selesaikan semua telepon.</span></li>
+        <li><b>3</b><span><strong>Bahas hasilnya.</strong> Poin tertinggi menang; kalau seri, yang lebih cepat menang.</span></li>
+      </ol>
+
+      <form class="acara-form" id="acaraForm" novalidate>
+        <div class="af-field">
+          <label for="acaraKode">Kode acara</label>
+          <input id="acaraKode" type="text" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="acaraHelp acaraErr">
+        </div>
+        <div class="af-field">
+          <label for="acaraPaket">Paket telepon</label>
+          <select id="acaraPaket">
+            <option value="usaha">Pengusaha · 6 telepon</option>
+            <option value="">Lengkap · 12 telepon</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Mulai ranking</button>
+        <p class="af-help" id="acaraHelp">Huruf, angka, atau tanda minus. Contoh: HIPMI-RAKER5. Tiap acara pakai kode baru.</p>
+        <p class="af-err" id="acaraErr" role="alert" hidden>Isi kode acara minimal 2 karakter.</p>
+      </form>
+      <p class="af-mode" id="acaraMode"></p>
+    </div>
+
+    <figure class="acara-demo reveal" aria-label="Contoh tampilan papan ranking">
+      <div class="demo-head"><span>Papan ranking</span><b>HIPMI-RAKER5</b></div>
+      <ol>
+        <li><i class="g">1</i><span>Andini<small>Bidang UMKM</small></span><b>355</b></li>
+        <li><i class="s">2</i><span>Sari<small>Bendahara</small></span><b>340</b></li>
+        <li><i class="b">3</i><span>Dimas<small>Ekonomi Kreatif</small></span><b>310</b></li>
+        <li><i>4</i><span>Rizky<small>Bidang Digital</small></span><b>280</b></li>
+      </ol>
+      <figcaption>Contoh tampilan. Nama di atas fiktif.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  import Board from "../scripts/leaderboard.js";
+  const form = document.getElementById("acaraForm");
+  const kode = document.getElementById("acaraKode") as HTMLInputElement;
+  const paket = document.getElementById("acaraPaket") as HTMLSelectElement;
+  const err = document.getElementById("acaraErr") as HTMLElement;
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "ASG-";
+  for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  kode.value = code;
+  const mode = document.getElementById("acaraMode");
+  if (mode) mode.textContent = Board.online
+    ? "Ranking online aktif: skor dari HP semua peserta terkumpul live."
+    : "Catatan panitia: database ranking belum diatur, jadi skor saat ini hanya tersimpan di perangkat yang memainkannya. Lihat README bagian Ranking.";
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ev = Board.cleanEvent(kode.value);
+    if (ev.length < 2) { err.hidden = false; kode.focus(); return; }
+    err.hidden = true;
+    const u = new URL("/ranking/", location.href);
+    u.searchParams.set("event", ev);
+    if (paket.value) u.searchParams.set("pack", paket.value);
+    location.href = u.href;
+  });
+</script>

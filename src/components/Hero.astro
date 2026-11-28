@@ -1,0 +1,34 @@
+---
+import { SCENARIOS } from "../data/scenarios.js";
+import { renderAvatar } from "../data/characters.js";
+---
+<section class="hero" aria-labelledby="judul">
+  <div class="wrap">
+    <div>
+      <p class="tagline">Kampanye Anti-Scam Generation · Scam Call Simulator</p>
+      <h1 id="judul">Jangan Asal Angkat. Jangan Asal Transfer.</h1>
+      <p class="lead">Penipu tidak membobol sistem bank. Mereka membobol rasa panik kamu. Latih refleksmu lewat {SCENARIOS.length} telepon penipu, sebelum telepon sungguhan datang.</p>
+      <div class="hero-cta">
+        <a href="/game/" class="btn btn-white">Main Scam Call Simulator</a>
+        <a href="/anti-scam-generation/lapor/" class="btn btn-ghost">Saya sudah terlanjur transfer</a>
+        <a href="/acara/" class="hero-link">Pakai di acara: ranking live di proyektor</a>
+      </div>
+      <p class="hero-meta">Sekitar 1 menit per telepon. Tanpa daftar akun. Semua skenario fiktif, modusnya nyata.</p>
+    </div>
+
+    <div class="phone" id="heroPhone" aria-label="Contoh panggilan masuk">
+      <div class="phone-in">
+        <div class="who">Panggilan masuk</div>
+        <div class="num">+62 21-5099-xxxx</div>
+        <div class="claim">Mengaku: Call Center Bank</div>
+        <div class="ring" id="heroAvatar" set:html={renderAvatar("rina", 108)} />
+        <p class="phone-msg" id="phoneMsg" aria-live="polite">Angkat untuk masuk ke simulator, atau tolak dan lihat apa yang terjadi.</p>
+        <div class="call-actions">
+          <button class="call-btn no" id="heroDecline" type="button"><span class="dot" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Tolak</button>
+          <a class="call-btn yes" href="/game/?s=bank"><span class="dot" aria-hidden="true"><svg width="24" height="24"><use href="#phone"/></svg></span>Angkat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

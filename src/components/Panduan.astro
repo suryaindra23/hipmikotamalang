@@ -1,0 +1,99 @@
+<section class="alt" id="panduan" aria-labelledby="panduanJudul">
+  <div class="wrap">
+    <h2 id="panduanJudul" class="sec-title reveal">Cara Melapor yang Benar</h2>
+    <p class="sec-sub reveal">Laporan yang cepat, lewat kanal resmi, dan datanya lengkap membuat rekening pelaku lebih cepat diblokir. Pertama, pilih kanal yang sesuai kasusmu.</p>
+
+    <div class="which reveal" aria-label="Pilih kanal laporan">
+      <div class="which-card">
+        <span class="which-tag">Uang sudah terkirim ke penipu</span>
+        <h3>Lapor ke IASC</h3>
+        <p>Untuk korban penipuan transaksi: fake call, belanja online, investasi bodong, kerja paruh waktu, dan sejenisnya. Tujuannya memblokir rekening pelaku secepat mungkin.</p>
+        <a class="btn" href="https://iasc.ojk.go.id" target="_blank" rel="noopener">Buka iasc.ojk.go.id</a>
+      </div>
+      <div class="which-card">
+        <span class="which-tag">Menemukan atau ditagih entitas ilegal</span>
+        <h3>Adukan ke Satgas PASTI (SIPASTI)</h3>
+        <p>Untuk mengadukan pinjol ilegal, investasi ilegal, atau gadai ilegal. Satu laporan untuk satu entitas. Setiap nomor rekening atau telepon yang diadukan wajib disertai bukti.</p>
+        <a class="btn" href="https://sipasti.ojk.go.id/form/laporan-pengaduan" target="_blank" rel="noopener">Buka formulir SIPASTI</a>
+      </div>
+    </div>
+    <p class="which-note reveal">Tertipu pinjol atau investasi ilegal dan uangmu sudah terkirim? Lakukan keduanya: IASC untuk dananya, SIPASTI untuk entitasnya.</p>
+
+    <h3 class="other-title reveal">Langkah lapor ke IASC</h3>
+    <div class="guide-steps">
+      <ol class="stepper reveal">
+        <li>
+          <h3>Hubungi bank atau e-wallet yang kamu pakai</h3>
+          <p>Telepon nomor di balik kartu atau lewat aplikasi resminya. Minta transaksi ditahan dan rekeningmu diamankan. Ini langkah tercepat untuk menahan dana.</p>
+        </li>
+        <li>
+          <h3>Buka iasc.ojk.go.id dengan mengetik alamatnya sendiri</h3>
+          <p>Laporan ke IASC hanya lewat situs resmi itu. Jangan buka tautan "IASC" yang dikirim lewat chat, SMS, atau iklan. Banyak situs palsu yang menirunya.</p>
+        </li>
+        <li>
+          <h3>Isi formulir dengan lengkap</h3>
+          <p>Siapkan identitasmu, kronologi kejadian, nomor rekening pelaku, nilai kerugian, dan bukti transaksi. Kronologi bisa disusun dengan alat bantu di bawah.</p>
+        </li>
+        <li>
+          <h3>Simpan bukti pengajuan</h3>
+          <p>Ambil tangkapan layar halaman konfirmasi setelah laporan terkirim. Simpan bersama semua bukti lain di satu folder.</p>
+        </li>
+        <li>
+          <h3>Ingin pelaku diproses pidana?</h3>
+          <p>Laporan pengaduan ke polisi bisa dibuat lewat sistem IASC juga, berkat kerja sama OJK dengan Bareskrim Polri.</p>
+        </li>
+      </ol>
+
+      <aside class="mistakes reveal" aria-labelledby="salahJudul" style="--flag-fill:#ffffff">
+        <h3 id="salahJudul">Kesalahan yang sering terjadi</h3>
+        <ul class="never">
+          <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Menunggu besok atau menunggu pelaku membalas. Setiap jam berharga.</li>
+          <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Melapor lewat tautan atau nomor yang dikirim orang lain.</li>
+          <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Menghapus chat dengan pelaku karena malu atau kesal.</li>
+          <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Membayar "jasa pemulihan dana". Itu penipuan kedua.</li>
+          <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Menulis kronologi tanpa tanggal, jam, dan nominal yang jelas.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- Kronologi builder: runs only in the browser, nothing is sent or stored -->
+    <div class="kron reveal" id="kronologi">
+      <div class="kron-head">
+        <h3>Bantu susun kronologi</h3>
+        <p>Isi yang kamu tahu, lalu salin hasilnya ke formulir IASC. Data ini hanya diproses di perangkatmu, tidak dikirim atau disimpan.</p>
+      </div>
+      <form class="kron-form" id="kronForm" novalidate>
+        <div class="f"><label for="kWaktu">Tanggal &amp; jam kejadian <span class="req">wajib</span></label><input id="kWaktu" type="datetime-local" required></div>
+        <div class="f"><label for="kKanal">Pelaku menghubungi lewat</label>
+          <select id="kKanal"><option>Telepon</option><option>WhatsApp</option><option>SMS</option><option>Media sosial</option><option>Marketplace</option><option>Situs web / aplikasi</option><option>Lainnya</option></select></div>
+        <div class="f"><label for="kKontak">Nomor / akun pelaku</label><input id="kKontak" type="text" placeholder="Contoh: 0812-xxxx-xxxx"></div>
+        <div class="f"><label for="kNominal">Total uang yang ditransfer (Rp) <span class="req">wajib</span></label><input id="kNominal" type="text" inputmode="numeric" placeholder="Contoh: 2500000" required></div>
+        <div class="f"><label for="kBank">Bank / e-wallet tujuan</label><input id="kBank" type="text" placeholder="Contoh: Bank X"></div>
+        <div class="f"><label for="kRek">Nomor rekening &amp; nama pemilik tujuan <span class="req">wajib</span></label><input id="kRek" type="text" placeholder="Contoh: 1234567890 a.n. Nama" required></div>
+        <div class="f full"><label for="kCerita">Apa yang terjadi? <span class="req">wajib</span></label><textarea id="kCerita" rows="4" required placeholder="Contoh: Pelaku mengaku dari bank, bilang rekening saya akan diblokir, lalu meminta kode OTP."></textarea></div>
+        <div class="f full kron-actions">
+          <button class="btn" type="submit">Susun kronologi</button>
+          <button class="btn btn-outline" type="reset">Kosongkan</button>
+          <p class="kron-err" id="kronErr" role="alert"></p>
+        </div>
+      </form>
+      <div class="kron-out" id="kronOut" hidden>
+        <label for="kronText">Kronologi siap disalin</label>
+        <textarea id="kronText" rows="9" readonly></textarea>
+        <div class="kron-actions">
+          <button class="btn" type="button" id="kronCopy">Salin kronologi</button>
+          <a class="btn btn-outline" href="https://iasc.ojk.go.id" target="_blank" rel="noopener">Buka iasc.ojk.go.id</a>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="other-title reveal">Kanal lain sesuai kasusmu</h3>
+    <div class="other reveal">
+      <div><b>Pinjol, investasi, atau gadai ilegal</b><p>Adukan lewat <a href="https://sipasti.ojk.go.id/form/laporan-pengaduan" target="_blank" rel="noopener">formulir SIPASTI</a>. Untuk cek legalitas, hubungi Kontak OJK 157.</p></div>
+      <div><b>Mau cek atau melaporkan rekening penipu</b><p>Gunakan cekrekening.id dari Komdigi: cek nomor rekening sebelum transfer, atau laporkan dengan bukti percakapan.</p></div>
+      <div><b>Ancaman atau penyebaran data</b><p>Simpan tangkapan layar ancaman, lalu buat laporan pengaduan polisi lewat sistem IASC.</p></div>
+      <div><b>Butuh pendampingan</b><p>Lihat <a href="/anti-scam-generation/layanan/">layanan konsultasi hukum dan psikolog</a> untuk korban.</p></div>
+    </div>
+    <p class="src reveal">Sumber: <a href="https://www.antaranews.com/berita/4743805/satgas-pasti-waspadai-penipuan-website-mengatasnamakan-iasc/" target="_blank" rel="noopener">Antara</a> · <a href="https://katadata.co.id/finansial/keuangan/6a4324b291318/korban-scam-tak-tahu-harus-lapor-ke-mana-kenali-layanan-iasc" target="_blank" rel="noopener">Katadata</a> · <a href="https://investortrust.id/financial/91351/korban-scam-kini-lebih-mudah-lapor-polisi-dan-urus-pengembalian-dana-lewat-sistem-iasc" target="_blank" rel="noopener">Investortrust</a> · <a href="https://rri.co.id/bengkulu/ekonomi/keuangan/2599265/cekrekeningid-bantu-cegah-penipuan" target="_blank" rel="noopener">RRI</a></p>
+  </div>
+</section>

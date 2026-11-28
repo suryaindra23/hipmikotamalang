@@ -1,0 +1,57 @@
+---
+// Contact list of scam callers, rendered at build time from the same data the game uses.
+import { SCENARIOS } from "../data/scenarios.js";
+import { CHARACTERS, renderAvatar } from "../data/characters.js";
+
+const callers = SCENARIOS.map((s) => {
+  const c = CHARACTERS[s.char];
+  return {
+    id: s.id,
+    title: s.title,
+    modus: s.modus,
+    name: c.name,
+    avatar: renderAvatar(s.char, 44)
+  };
+});
+const SHOW = 6; // the rest stay folded behind "Lihat semua"
+---
+<section id="penelepon" aria-labelledby="rosterJudul">
+  <div class="wrap">
+    <div class="roster-head reveal">
+      <div>
+        <h2 id="rosterJudul" class="sec-title">{SCENARIOS.length} Modus Penipuan yang Harus Kamu Kenali</h2>
+        <p class="sec-sub">Setiap penelepon membawa skrip modus yang sering dilaporkan. Pilih satu untuk langsung berlatih.</p>
+      </div>
+      <a href="/game/" class="btn btn-outline">Main semua dari awal</a>
+    </div>
+    <ul class="contacts" id="contacts">
+      {callers.map((c, i) => (
+        <li class="contact" hidden={i >= SHOW ? true : undefined} data-more={i >= SHOW ? "" : undefined}>
+          <a href={`/game/?s=${c.id}`} aria-label={`Latih telepon: ${c.title}`}>
+            <Fragment set:html={c.avatar} />
+            <span class="ct"><span class="nm">{c.title}</span><span class="md">{c.modus}</span></span>
+            <span class="go" aria-hidden="true">Latih</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {callers.length > SHOW && (
+      <button class="btn btn-outline btn-sm roster-more" id="rosterMore" type="button" aria-expanded="false" aria-controls="contacts">
+        Lihat {callers.length - SHOW} modus lainnya
+      </button>
+    )}
+    <p class="roster-note">Ilustrasi penelepon masih sementara. Gambar karakter final sedang dibuat.</p>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById("rosterMore");
+  btn?.addEventListener("click", () => {
+    const more = document.querySelectorAll<HTMLElement>("#contacts [data-more]");
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    more.forEach((li) => { li.hidden = !open; });
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Tampilkan lebih sedikit" : "Lihat " + more.length + " modus lainnya";
+    if (open) (more[0]?.querySelector("a") as HTMLElement | null)?.focus();
+  });
+</script>

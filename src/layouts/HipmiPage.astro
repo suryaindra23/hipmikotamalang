@@ -1,0 +1,30 @@
+---
+// Shell for the HIPMI home page and its sub-pages (Tentang, Kegiatan, Direktori, Anti-Scam Usaha).
+import Base from "./Base.astro";
+import HipmiHeader from "../components/hipmi/HipmiHeader.astro";
+import HipmiFooter from "../components/hipmi/HipmiFooter.astro";
+import "../styles/hipmi.css";
+interface Props { title: string; description?: string; current?: string; heading?: string; intro?: string; eyebrow?: string }
+const { title, description, current, heading, intro, eyebrow } = Astro.props;
+---
+<Base title={title} description={description} fonts="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <a class="skip" href="#konten">Langsung ke konten</a>
+  <HipmiHeader current={current} />
+  <main id="konten">
+    {heading && (
+      <div class="page-head">
+        <div class="wrap">
+          <p class="crumb"><a href="/">Beranda</a> / {eyebrow || heading}</p>
+          <h1>{heading}</h1>
+          {intro && <p class="lede">{intro}</p>}
+        </div>
+      </div>
+    )}
+    <slot />
+  </main>
+  <HipmiFooter />
+  <a class="float-join" href="/#keanggotaan"><small>Gabung</small><b>HIPMI</b></a>
+  <script>
+    import "../scripts/hipmi.js";
+  </script>
+</Base>

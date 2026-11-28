@@ -1,0 +1,227 @@
+---
+// Live leaderboard for onsite events, built for a projector.
+// /ranking/            -> redirects to /acara/ (event setup form)
+// /ranking/?event=KODE -> the board itself (polls every few seconds)
+import Base from "../layouts/Base.astro";
+---
+<Base
+  icon="asg"
+  title="Papan Ranking · Anti-Scam Generation"
+  description="Papan ranking live Scam Call Simulator untuk acara onsite."
+  fonts="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+  noindex
+>
+  <style is:global>
+    :root {
+      --navy: #14213D; --navy-2: #1B2B4D; --navy-3: #22335C;
+      --yellow: #FFC93C; --yellow-soft: #FFE7A3; --red: #D62839;
+      --cream: #FFF6E9; --white: #fff; --muted: #4E5870; --muted-dark: #B9C3D6;
+      --gold: #FFC93C; --silver: #D9E0EC; --bronze: #F0A66E;
+      --display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+      --body: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { font-family: var(--body); background: var(--navy); color: var(--white); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.05; margin: 0; }
+    p { margin: 0; }
+    a { color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; border-radius: 8px; }
+    [hidden] { display: none !important; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 12px; border: 2px solid var(--yellow); background: var(--yellow); color: var(--navy); font-weight: 800; font-size: 15px; text-decoration: none; }
+    .btn:hover { background: var(--yellow-soft); border-color: var(--yellow-soft); }
+    .btn-ghost { background: transparent; color: var(--white); border-color: rgba(255,255,255,.35); }
+    .btn-ghost:hover { background: var(--navy-3); border-color: var(--white); }
+    .btn-ghost[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+
+    /* ---------- Board (projector) ---------- */
+    .board { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(16px, 2.2vw, 36px); gap: clamp(16px, 2vw, 28px); }
+    .b-head { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .b-head .logo { background: var(--white); border-radius: 12px; padding: 8px 12px; }
+    .b-head .logo img { height: clamp(36px, 4vw, 54px); width: auto; display: block; }
+    .b-title { flex: 1; min-width: 220px; }
+    .b-title p { color: var(--muted-dark); font-weight: 700; font-size: clamp(13px, 1.1vw, 17px); letter-spacing: .04em; text-transform: uppercase; }
+    .b-title h1 { font-size: clamp(28px, 3.6vw, 60px); }
+    .b-title h1 span { color: var(--yellow); }
+    .b-tools { display: flex; gap: 10px; flex-wrap: wrap; }
+    .b-main { display: grid; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 2fr); gap: clamp(16px, 2vw, 32px); align-items: start; }
+    .join { background: var(--yellow); color: var(--navy); border-radius: 22px; padding: clamp(18px, 2vw, 28px); text-align: center; }
+    .join h2 { font-size: clamp(24px, 2.4vw, 40px); }
+    .join .qr { background: var(--white); border-radius: 16px; padding: 14px; margin: 14px auto 10px; width: min(100%, 340px, 36vh); aspect-ratio: 1; display: grid; place-items: center; }
+    .join .qr img, .join .qr canvas { width: 100% !important; height: auto !important; display: block; }
+    .join .url { font-weight: 700; font-size: clamp(12px, 0.95vw, 15px); word-break: break-all; }
+    .join .how { font-size: clamp(14px, 1.15vw, 18px); line-height: 1.45; margin-top: 10px; font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .stat { background: var(--navy-2); border-radius: 14px; padding: 12px 10px; text-align: center; }
+    .stat b { display: block; font-family: var(--display); font-size: clamp(24px, 2.4vw, 40px); color: var(--yellow); font-variant-numeric: tabular-nums; }
+    .stat span { font-size: clamp(11px, 0.9vw, 14px); color: var(--muted-dark); font-weight: 600; }
+
+    .list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(8px, 0.8vw, 12px); }
+    .row { display: grid; grid-template-columns: clamp(44px, 4vw, 68px) minmax(0, 1fr) auto auto; align-items: center; gap: clamp(10px, 1.2vw, 20px); background: var(--navy-2); border-radius: 16px; padding: clamp(10px, 1vw, 16px) clamp(12px, 1.4vw, 22px); }
+    .row .pos { width: clamp(40px, 3.6vw, 60px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: clamp(18px, 1.8vw, 30px); background: var(--navy-3); color: var(--white); }
+    .row:nth-child(1) .pos { background: var(--gold); color: var(--navy); }
+    .row:nth-child(2) .pos { background: var(--silver); color: var(--navy); }
+    .row:nth-child(3) .pos { background: var(--bronze); color: var(--navy); }
+    .row:nth-child(-n+3) { background: var(--navy-3); }
+    .row .who { min-width: 0; }
+    .row .nm, .row .tm { display: block; }
+    .row .nm { font-weight: 800; font-size: clamp(18px, 1.9vw, 32px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row .tm { font-size: clamp(12px, 1vw, 16px); color: var(--muted-dark); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row .meta { text-align: right; font-size: clamp(12px, 1vw, 16px); color: var(--muted-dark); font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; }
+    .row .pts { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 2.6vw, 44px); color: var(--yellow); text-align: right; min-width: 3ch; font-variant-numeric: tabular-nums; }
+    .row .pts small { display: block; font-family: var(--body); font-size: clamp(11px, .85vw, 13px); color: var(--muted-dark); font-weight: 600; }
+    .row .hide { grid-column: 1 / -1; justify-self: end; background: var(--red); color: var(--white); border: 0; border-radius: 8px; font-weight: 700; font-size: 13px; min-height: 36px; padding: 6px 12px; }
+    .row.fresh { animation: fresh 2.4s ease-out; }
+    @keyframes fresh { 0% { background: var(--yellow); color: var(--navy); } 100% {} }
+    @media (prefers-reduced-motion: reduce) { .row.fresh { animation: none; outline: 3px solid var(--yellow); } }
+    .empty { border: 2px dashed var(--navy-3); border-radius: 18px; padding: 48px 24px; text-align: center; color: var(--muted-dark); font-size: clamp(16px, 1.4vw, 22px); line-height: 1.5; }
+    .empty b { display: block; color: var(--white); font-family: var(--display); font-size: clamp(24px, 2.4vw, 38px); margin-bottom: 8px; }
+    .b-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted-dark); }
+    .live { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+    .live i { width: 10px; height: 10px; border-radius: 50%; background: #3DDC97; }
+    .live.off i { background: var(--red); }
+    .live.local i { background: var(--yellow); }
+    .b-foot a { color: var(--yellow); font-weight: 700; }
+    @media (max-width: 900px) {
+      .b-main { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 44px minmax(0, 1fr) auto; }
+      .row .meta { display: none; }
+    }
+  </style>
+
+  <!-- BOARD -->
+  <div class="board" id="board" hidden>
+    <header class="b-head">
+      <span class="logo"><img src="/assets/logo-asg.png" width="1400" height="420" alt="Anti-Scam Generation by HIPMI"></span>
+      <div class="b-title">
+        <p>Papan ranking · Scam Call Simulator</p>
+        <h1>Acara <span id="evName"></span></h1>
+      </div>
+      <div class="b-tools">
+        <button class="btn btn-ghost" type="button" id="fsBtn">Layar penuh</button>
+        <button class="btn btn-ghost" type="button" id="modBtn" aria-pressed="false">Moderasi</button>
+        <a class="btn btn-ghost" href="/acara/">Ganti acara</a>
+      </div>
+    </header>
+
+    <div class="b-main">
+      <aside class="join" aria-labelledby="joinT">
+        <h2 id="joinT">Scan &amp; ikut main</h2>
+        <div class="qr" id="qr" role="img" aria-label="Kode QR menuju simulator untuk acara ini"></div>
+        <p class="url" id="joinUrl"></p>
+        <p class="how" id="joinHow"></p>
+        <div class="stats">
+          <div class="stat"><b id="stN">0</b><span>peserta</span></div>
+          <div class="stat"><b id="stAvg">0</b><span>rata-rata poin</span></div>
+          <div class="stat"><b id="stWin">0%</b><span>telepon lolos</span></div>
+        </div>
+      </aside>
+      <section aria-labelledby="topT">
+        <h2 id="topT" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">10 besar</h2>
+        <ol class="list" id="list" aria-live="polite"></ol>
+        <div class="empty" id="empty" hidden><b>Belum ada skor</b>Scan QR di samping. Skor pertama akan muncul di sini begitu peserta menyelesaikan semua telepon.</div>
+      </section>
+    </div>
+
+    <footer class="b-foot">
+      <span class="live" id="live"><i aria-hidden="true"></i><span id="liveTxt">Memuat…</span></span>
+      <span>Urutan: poin tertinggi, lalu waktu tercepat · satu HP satu baris · <a id="kelasLink2" href="/game/?mode=kelas">Main bersama di layar (mode kelas)</a></span>
+    </footer>
+  </div>
+
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    import Board from "../scripts/leaderboard.js";
+
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const EVENT = Board.cleanEvent(params.get("event"));
+    const PACK = params.get("pack") === "usaha" ? "usaha" : "";
+    const TOP = 10, POLL_MS = 4000;
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+    function gameUrl(extra) {
+      const u = new URL("/game/", location.href);
+      if (PACK) u.searchParams.set("pack", PACK);
+      Object.entries(extra || {}).forEach(([k, v]) => u.searchParams.set(k, v));
+      return u.href;
+    }
+    $("kelasLink2").href = gameUrl({ mode: "kelas" });
+
+    /* No event code: the setup form lives on /acara/ */
+    if (!EVENT) location.replace("/acara/");
+
+    /* ---------- Board ---------- */
+    if (EVENT) {
+      $("board").hidden = false;
+      document.title = "Ranking " + EVENT + " · Anti-Scam Generation";
+      $("evName").textContent = EVENT;
+      const join = gameUrl({ event: EVENT });
+      $("joinUrl").textContent = join.replace(/^https?:\/\//, "");
+      $("joinHow").textContent = "Isi nama panggilan, selesaikan " + (PACK ? "6" : "12") + " telepon, skormu muncul di sini.";
+      if (window.QRCode) new QRCode($("qr"), { text: join, width: 512, height: 512, colorDark: "#14213D", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+      else $("qr").textContent = "QR gagal dimuat (perlu internet). Peserta bisa membuka alamat di bawah.";
+
+      const HID = "asg_hidden_" + EVENT;
+      let hidden = new Set(JSON.parse(store(HID) || "[]"));
+      let seen = null, mod = false, last = [];
+
+      function render(rows) {
+        last = rows;
+        const shown = rows.filter((r) => !hidden.has(r.pid));
+        const n = shown.length;
+        $("stN").textContent = n;
+        $("stAvg").textContent = n ? Math.round(shown.reduce((a, r) => a + r.score, 0) / n) : 0;
+        const w = shown.reduce((a, r) => a + r.wins, 0), t = shown.reduce((a, r) => a + r.total, 0);
+        $("stWin").textContent = (t ? Math.round(w / t * 100) : 0) + "%";
+        const top = shown.slice(0, TOP);
+        $("empty").hidden = top.length > 0;
+        const fresh = seen ? top.filter((r) => !seen.has(r.pid + ":" + r.score)).map((r) => r.pid) : [];
+        seen = new Set(shown.map((r) => r.pid + ":" + r.score));
+        $("list").innerHTML = top.map((r, i) => {
+          const m = Math.floor(r.ms / 60000), s = Math.floor(r.ms / 1000) % 60;
+          return '<li class="row' + (fresh.includes(r.pid) ? " fresh" : "") + '">' +
+            '<span class="pos" aria-label="Peringkat ' + (i + 1) + '">' + (i + 1) + "</span>" +
+            '<span class="who"><span class="nm">' + esc(r.name) + "</span>" + (r.team ? '<span class="tm">' + esc(r.team) + "</span>" : "") + "</span>" +
+            '<span class="meta">Lolos ' + r.wins + "/" + r.total + "<br>" + m + "m " + String(s).padStart(2, "0") + "d</span>" +
+            '<span class="pts">' + r.score + "<small>poin</small></span>" +
+            (mod ? '<button class="hide" type="button" data-pid="' + esc(r.pid) + '">Sembunyikan</button>' : "") +
+            "</li>";
+        }).join("");
+      }
+      function setLive(cls, txt) { $("live").className = "live " + cls; $("liveTxt").textContent = txt; }
+      async function refresh() {
+        try {
+          render(await Board.ranking(EVENT));
+          const t = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          if (Board.online) setLive("", "Live · diperbarui " + t);
+          else setLive("local", "Mode lokal: hanya skor yang dimainkan di perangkat ini · " + t);
+        } catch (e) {
+          setLive("off", "Koneksi terputus, mencoba lagi…");
+        }
+      }
+      refresh();
+      setInterval(() => { if (!document.hidden) refresh(); }, POLL_MS);
+      // Polling pauses while the tab is hidden; catch up at once when it is shown again.
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+      window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith("asg_board_")) refresh(); });
+
+      $("modBtn").addEventListener("click", () => {
+        mod = !mod; $("modBtn").setAttribute("aria-pressed", String(mod));
+        $("modBtn").textContent = mod ? "Selesai moderasi" : "Moderasi";
+        render(last);
+      });
+      $("list").addEventListener("click", (e) => {
+        const b = e.target.closest(".hide"); if (!b) return;
+        if (!confirm("Sembunyikan nama ini dari layar? Hanya berlaku di perangkat ini.")) return;
+        hidden.add(b.dataset.pid); store(HID, JSON.stringify([...hidden])); render(last);
+      });
+      $("fsBtn").addEventListener("click", () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+      });
+      document.addEventListener("fullscreenchange", () => { $("fsBtn").textContent = document.fullscreenElement ? "Keluar layar penuh" : "Layar penuh"; });
+    }
+  </script>
+</Base>

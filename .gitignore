@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.local
+.vercel
+.env*
+!.env.example
+.DS_Store
+.claude/

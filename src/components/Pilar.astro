@@ -1,0 +1,37 @@
+---
+// The five pillars of Anti-Scam Generation (from the project brief, voice note 20 Nov 2026)
+// plus the meaning of the logo. Replaces the old "Jelajahi" cards on the landing.
+import { ASG } from "../data/asg-nav.js";
+const PILAR = [
+  { n: "01", t: "Lapor yang terhubung ke Satgas PASTI", d: "Langkah lapor ke bank dan IASC, plus formulir SIPASTI untuk mengadukan pinjol dan investasi ilegal.", href: ASG + "lapor/", cta: "Cara lapor" },
+  { n: "02", t: "Checklist yang membantu", d: "Cek 2L sebelum percaya, dan daftar bukti yang perlu disiapkan sebelum melapor.", href: "#cek", cta: "Cek 2L" },
+  { n: "03", t: "Game edukasi yang bisa dibagikan", d: "Scam Call Simulator: latih refleks, bagikan kartu hasil, atau adu skor live saat acara.", href: "/game/", cta: "Main simulator" },
+  { n: "04", t: "Bantuan hukum", d: "Kalau sudah terjadi, ada pendampingan hukum bersama Kavacha Law Firm.", href: ASG + "layanan/#svc-hukum", cta: "Konsultasi hukum" },
+  { n: "05", t: "Mitra psikolog", d: "Dampak psikologis penipuan itu nyata. Ada mitra psikolog untuk korban dan keluarganya.", href: ASG + "layanan/#svc-psikolog", cta: "Konsultasi psikolog" }
+];
+---
+<section class="alt" id="pilar" aria-labelledby="pilarJudul">
+  <div class="wrap">
+    <div class="pilar-head">
+      <div class="reveal">
+        <h2 id="pilarJudul" class="sec-title">Lima Hal yang Kami Sediakan</h2>
+        <p class="sec-sub">Anti-Scam Generation by HIPMI menemani dari sebelum tertipu sampai setelahnya.</p>
+      </div>
+      <figure class="logo-mean reveal">
+        <img src="/assets/logo-asg.png" width="1400" height="420" alt="Logo Anti-Scam Generation by HIPMI" loading="lazy">
+        <figcaption><b>Makna logo.</b> Tanda centang berarti <em>terverifikasi</em>. Bentuknya juga bergerak searah jarum jam, karena melawan penipuan adalah kejar-kejaran dengan waktu: uang korban berpindah cepat, jadi setiap jam berarti.</figcaption>
+      </figure>
+    </div>
+    <ol class="pilar-grid">
+      {PILAR.map((p) => (
+        <li class="pilar reveal">
+          <span class="pn" aria-hidden="true">{p.n}</span>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+          <a href={p.href}>{p.cta}</a>
+        </li>
+      ))}
+    </ol>
+    <p class="pilar-more reveal">Juga: <a href={ASG + "data/"}>Data &amp; masalah</a> · <a href={ASG + "pemandu/"}>Pemandu simulator</a> · <a href="/acara/">Ranking live untuk acara</a></p>
+  </div>
+</section>

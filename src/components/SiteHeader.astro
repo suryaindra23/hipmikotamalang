@@ -1,0 +1,22 @@
+---
+// current: nav key of this page (marked aria-current)
+import { ASG, ASG_NAV } from "../data/asg-nav.js";
+interface Props { current?: string }
+const { current = "" } = Astro.props;
+---
+<header class="nav">
+<nav class="wrap" aria-label="Navigasi utama">
+  <a href={ASG} class="brand" aria-label="Anti-Scam Generation, halaman utama">
+    <img src="/assets/logo-asg.png" width="1400" height="420" alt="Anti-Scam Generation by HIPMI">
+    <img class="brand-hipmi" src="/assets/logo-hipmi.png" width="277" height="300" alt="HIPMI">
+  </a>
+  <button class="btn btn-outline btn-sm menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <div class="nav-links" id="navLinks">
+    {ASG_NAV.map((n) => (
+      <a href={n.href} aria-current={current === n.key ? "page" : undefined}>{n.label}</a>
+    ))}
+  </div>
+  <button class="btn btn-outline btn-sm text-btn" id="textBtn" type="button" aria-pressed="false" title="Perbesar ukuran teks">A<span aria-hidden="true">+</span><span class="sr">Perbesar teks</span></button>
+  <a href="/game/" class="btn btn-sm nav-cta">Main Simulator</a>
+</nav>
+</header>

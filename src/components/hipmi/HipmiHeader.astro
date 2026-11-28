@@ -1,0 +1,42 @@
+---
+// HIPMI navbar shared by the home page and its sub-pages.
+import { PACK, rows } from "../../data/hipmi-pack.js";
+interface Props { current?: string }
+const { current = "" } = Astro.props;
+const NAV = [
+  ["tentang", "/tentang/", "Tentang"],
+  ["program", "/#program", "Program"],
+  ["kegiatan", "/kegiatan/", "Kegiatan"],
+  ["direktori", "/direktori/", "Direktori"],
+];
+---
+<header class="nav">
+  <nav class="wrap" aria-label="Navigasi utama">
+    <a href="/" class="brand">
+      <img src="/assets/logo-hipmi.png" width="277" height="300" alt="Logo HIPMI" fetchpriority="high" />
+      <span><b>HIPMI</b><span>KOTA MALANG</span></span>
+    </a>
+    <button class="btn btn-line btn-sm menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <div class="nav-links" id="navLinks">
+      {NAV.map(([k, href, label]) => <a href={href} aria-current={current === k ? "page" : undefined}>{label}</a>)}
+      <div class="dd" id="ddLatihan">
+        <button type="button" class="dd-btn scam" id="ddBtn" aria-expanded="false" aria-controls="ddPanel">Latihan <span aria-hidden="true">▾</span></button>
+        <div class="dd-panel" id="ddPanel" hidden>
+          <p class="dd-head">Pilih telepon untuk dilatih</p>
+          <ul>
+            {rows.map((r) => (
+              <li><a href={`/game/?pack=${PACK}&s=${r.id}`}><span class="dd-t">{r.title}{r.isNew && <span class="new">Khusus usaha</span>}</span><span class="dd-m">{r.modus} · {r.stake}</span></a></li>
+            ))}
+          </ul>
+          <div class="dd-foot">
+            <a class="btn btn-sm" href={`/game/?pack=${PACK}`}>Main semua {rows.length} telepon</a>
+            <a class="link" href="/anti-scam-usaha/">SOP &amp; cara lapor</a>
+          </div>
+        </div>
+      </div>
+      <a href="#kontak">Kontak</a>
+      <a class="nav-asg" href="/anti-scam-generation/"><img src="/assets/logo-asg.png" alt="" width="22" height="22" />Anti-Scam Generation</a>
+    </div>
+    <a href="/#keanggotaan" class="btn btn-sm nav-cta">Gabung HIPMI</a>
+  </nav>
+</header>

@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jangan Asal Angkat · Satgas PASTI</title>
+  <meta name="description" content="Kenali skrip penipu lewat telepon, latih refleksmu di Scam Call Simulator, dan tahu harus lapor ke mana dalam 12 jam pertama.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#konten">Langsung ke konten</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 3.5h12.5l-2.6 4.5 2.6 4.5H6z" style="fill: var(--flag-fill, #BD1F27)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+</svg>
+
+<header class="nav">
+  <nav class="wrap" aria-label="Navigasi utama">
+    <a href="#konten" class="brand">
+      <!-- Slot logo resmi. Setelah file logo dari OJK tersedia, simpan di assets/logo-ojk.svg lalu aktifkan baris ini:
+      <img src="assets/logo-ojk.svg" width="96" height="42" alt="Logo Otoritas Jasa Keuangan"> -->
+      <span class="brand-txt"><b>Satgas PASTI</b><span>Otoritas Jasa Keuangan</span></span>
+    </a>
+    <button class="btn btn-outline btn-sm menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#data">Data</a>
+      <a href="#penelepon">Modus Penipuan</a>
+      <a href="#pemandu">Pemandu</a>
+      <a href="#lapor">Cara Lapor</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#cek">Cek 2L</a>
+      <a href="#kanal">Kontak Resmi</a>
+    </div>
+    <button class="btn btn-outline btn-sm text-btn" id="textBtn" type="button" aria-pressed="false" title="Perbesar ukuran teks">A<span aria-hidden="true">+</span><span class="sr">Perbesar teks</span></button>
+    <a href="game/" class="btn btn-sm nav-cta">Main Simulator</a>
+  </nav>
+</header>
+
+<main id="konten">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="judul">
+    <div class="wrap">
+      <div>
+        <p class="tagline">Kampanye Satgas PASTI · Scam Call Simulator</p>
+        <h1 id="judul">Jangan Asal Angkat. Jangan Asal Transfer.</h1>
+        <p class="lead">Penipu tidak membobol sistem bank. Mereka membobol rasa panik kamu. Latih refleksmu lewat <span class="n-sc">9</span> telepon penipu, sebelum telepon sungguhan datang.</p>
+        <div class="hero-cta">
+          <a href="game/" class="btn btn-white">Main Scam Call Simulator</a>
+          <a href="#lapor" class="btn btn-ghost">Saya sudah terlanjur transfer</a>
+        </div>
+        <p class="hero-meta">Sekitar 1 menit per telepon. Tanpa daftar akun. Semua skenario fiktif, modusnya nyata.</p>
+      </div>
+
+      <div class="phone" id="heroPhone" aria-label="Contoh panggilan masuk">
+        <div class="phone-in">
+          <div class="who">Panggilan masuk</div>
+          <div class="num">+62 21-5099-xxxx</div>
+          <div class="claim">Mengaku: Call Center Bank</div>
+          <div class="ring" id="heroAvatar"></div>
+          <p class="phone-msg" id="phoneMsg" aria-live="polite">Angkat untuk masuk ke simulator, atau tolak dan lihat apa yang terjadi.</p>
+          <div class="call-actions">
+            <button class="call-btn no" id="heroDecline" type="button"><span class="dot" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Tolak</button>
+            <a class="call-btn yes" href="game/?s=bank"><span class="dot" aria-hidden="true"><svg width="24" height="24"><use href="#phone"/></svg></span>Angkat</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="wrap">
+      <div class="ticker-card">
+        <span class="lbl">Info IASC</span>
+        <p>Indonesia Anti-Scam Centre menerima 702.342 laporan penipuan hingga September 2026.</p>
+        <a href="https://keuangan.kontan.co.id/news/iasc-terima-702342-laporan-kasus-penipuan-hingga-september-2026" target="_blank" rel="noopener">Sumber: Kontan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA -->
+  <section class="data" id="data" aria-labelledby="dataJudul">
+    <div class="wrap">
+      <h2 id="dataJudul" class="sec-title reveal">Besarnya Kerugian Akibat Penipuan</h2>
+      <div class="grid">
+        <div class="reveal">
+          <p class="big-num">Rp9,1 T</p>
+          <p class="say">uang masyarakat hilang karena penipuan, dari 432 ribu laporan ke IASC sejak November 2024.</p>
+          <p class="src">Data hingga 14 Jan 2026 · <a href="https://keuangan.kontan.co.id/news/hingga-14-januari-2026-kerugian-masyarakat-akibat-penipuan-scam-rp-91-triliun" target="_blank" rel="noopener">Kontan</a></p>
+        </div>
+        <div class="flow reveal">
+          <h3>Yang kembali ke korban sangat sedikit</h3>
+          <div class="flow-row">
+            <div class="lbl"><span>Kerugian dilaporkan</span><span>Rp9,1 T</span></div>
+            <div class="bar"><i style="width:100%;background:var(--red)"></i></div>
+          </div>
+          <div class="flow-row">
+            <div class="lbl"><span>Sempat diblokir</span><span>Rp724 M</span></div>
+            <div class="bar"><i style="width:7.95%;background:var(--red-dark)"></i></div>
+          </div>
+          <div class="flow-row">
+            <div class="lbl"><span>Sudah dikembalikan</span><span>Rp204,3 M</span></div>
+            <div class="bar"><i style="width:2.24%;background:var(--green)"></i></div>
+          </div>
+          <p class="flow-note">Dana diblokir &amp; dikembalikan: data hingga 31 Jul 2026 (<a href="https://www.fortuneidn.com/finance/indonesia-anti-scam-centre-iasc-memblokir-dana-rp724-miliar-00-5mjpg-0l4wwp" target="_blank" rel="noopener">Fortune IDN</a>). Tanggal batasnya beda dengan angka kerugian, jadi perbandingan ini kasar. Pesannya tetap: mencegah jauh lebih efektif.</p>
+        </div>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><b>607.210</b><span>rekening penipu diblokir</span><a href="https://www.fortuneidn.com/finance/indonesia-anti-scam-centre-iasc-memblokir-dana-rp724-miliar-00-5mjpg-0l4wwp" target="_blank" rel="noopener">Fortune IDN, Jul 2026</a></div>
+        <div class="fact"><b>Rp1,54 T</b><span>kerugian dari modus fake call, terbesar dari semua modus</span><a href="https://www.cnbcindonesia.com/tech/20251218063318-37-695229/10-modus-penipuan-terbanyak-di-ri-nomor-satu-banyak-yang-tak-sadar" target="_blank" rel="noopener">CNBC Indonesia, Des 2025</a></div>
+        <div class="fact"><b>1.489</b><span>entitas keuangan ilegal dihentikan di 2026</span><a href="https://databoks.katadata.co.id/keuangan/statistik/6af10db694a27/ojk-blokir-1489-entitas-keuangan-ilegal-sampai-oktober-2026-terbanyak-pinjol" target="_blank" rel="noopener">Databoks, Okt 2026</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIN -->
+  <section class="alt" aria-labelledby="painJudul">
+    <div class="wrap">
+      <h2 id="painJudul" class="sec-title reveal">Kenapa Penipuan Sulit Dihentikan</h2>
+      <p class="sec-sub reveal">Satgas PASTI sudah memblokir ratusan ribu rekening. Tapi ada enam hal yang terus membuat penipu selangkah lebih cepat.</p>
+      <div class="pain-grid">
+        <div class="lead-block reveal">
+          <span class="tag">Masalah terbesar</span>
+          <h3>Korban terlambat melapor</h3>
+          <p>Ada korban yang baru melapor sebulan kemudian karena malu atau tidak tahu harus ke mana. Saat itu uangnya sudah berpindah berlapis-lapis.</p>
+          <p class="clock">12 <small>jam pertama</small></p>
+          <p>adalah waktu kritis untuk memblokir dana. <a href="https://ekonomi.republika.co.id/berita/t18xnf423/ojk-ungkap-12-jam-pertama-krusial-selamatkan-dana-korban-scam" target="_blank" rel="noopener">Sumber: Republika</a></p>
+        </div>
+        <ul class="flag-list reveal">
+          <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span><div><h3>Diblokir, lalu muncul lagi</h3><p>Lebih dari 12 ribu pinjol ilegal dihentikan sejak 2017. Aplikasi dan situs baru murah dibuat.</p></div></li>
+          <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span><div><h3>Uang dilarikan berlapis</h3><p>Rekening sewaan, virtual account, dan kripto. Dana bisa pindah dalam hitungan menit.</p></div></li>
+          <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span><div><h3>Wajah dan suara bisa dipalsukan AI</h3><p>Deepfake tokoh publik kini jadi modus terbanyak di antara laporan penipuan berbasis AI.</p></div></li>
+          <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span><div><h3>Penipu menyamar jadi petugas</h3><p>Ada situs dan "petugas" palsu yang meniru IASC, menjanjikan dana kembali asal bayar biaya.</p></div></li>
+          <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span><div><h3>Tahu teori, kalah saat panik</h3><p>Semua orang tahu "jangan kasih OTP". Saat diburu waktu, refleks itu hilang. Karena itu perlu dilatih.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROSTER -->
+  <section id="penelepon" aria-labelledby="rosterJudul">
+    <div class="wrap">
+      <div class="roster-head reveal">
+        <div>
+          <h2 id="rosterJudul" class="sec-title"><span class="n-sc">9</span> Modus Penipuan yang Harus Kamu Kenali</h2>
+          <p class="sec-sub">Setiap penelepon membawa skrip modus yang sering dilaporkan. Pilih satu untuk langsung berlatih.</p>
+        </div>
+        <a href="game/" class="btn btn-outline">Main semua dari awal</a>
+      </div>
+      <ul class="contacts" id="contacts"><li class="contact"><p>Memuat daftar penelepon…</p></li></ul>
+      <noscript><p class="roster-note">Daftar penelepon butuh JavaScript. <a href="game/">Buka simulator</a>.</p></noscript>
+      <p class="roster-note">Ilustrasi penelepon masih sementara. Gambar karakter final sedang dibuat.</p>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="alt" id="pemandu" aria-labelledby="pemanduJudul">
+    <div class="wrap">
+      <h2 id="pemanduJudul" class="sec-title reveal">Pemandu Simulator</h2>
+      <p class="sec-sub reveal">Dua pemandu dari OJK menemanimu. Satu memberi petunjuk saat kamu ditekan, satu lagi membahas langkah yang benar setelah telepon ditutup.</p>
+      <div class="guide-grid">
+        <article class="guide-card reveal">
+          <div class="guide-pic"><img src="assets/char/hudiyanto-full.jpg" width="900" height="1341" alt="Ilustrasi 3D Pak Hudiyanto berkemeja putih sambil memegang mikrofon" loading="lazy"></div>
+          <div class="guide-txt">
+            <h3>Pak Hudiyanto</h3>
+            <p class="role">Ketua Sekretariat Satgas PASTI · Direktur Departemen Pelindungan Konsumen OJK</p>
+            <p class="say">"Kalau ditelepon lalu didesak, tutup dulu. Telepon balik lewat nomor resmi yang kamu cari sendiri."</p>
+            <span class="job">Host simulator</span>
+          </div>
+        </article>
+        <article class="guide-card reveal">
+          <div class="guide-pic"><img src="assets/char/farid-full.jpg" width="900" height="1351" alt="Ilustrasi 3D Pak Farid Falatehan berkemeja putih dan berpeci, tersenyum" loading="lazy"></div>
+          <div class="guide-txt">
+            <h3>Pak Farid Falatehan</h3>
+            <p class="role">Kepala OJK Malang</p>
+            <p class="say">"Kalau terlanjur transfer, jangan malu. Hubungi bank, simpan bukti, lalu lapor secepatnya."</p>
+            <span class="job">Mentor evaluasi</span>
+          </div>
+        </article>
+      </div>
+      <p class="guides-note">Kutipan di atas adalah dialog karakter dalam simulator, bukan pernyataan resmi.</p>
+    </div>
+  </section>
+
+  <!-- LAPOR -->
+  <section class="band" id="lapor" aria-labelledby="laporJudul">
+    <div class="wrap lapor-grid">
+      <div class="reveal">
+        <h2 id="laporJudul">Sudah Terlanjur Transfer? Lakukan Sekarang.</h2>
+        <p class="intro">Siapa pun bisa tertipu, termasuk orang yang paling hati-hati. Yang menentukan adalah seberapa cepat kamu bergerak.</p>
+        <div class="timer">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="12"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff" stroke-width="12"/>
+            <text x="60" y="68" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="26" fill="#ffffff">12 jam</text>
+          </svg>
+          <p>Golden time. Makin cepat dilaporkan, makin besar peluang dana masih bisa diblokir.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <ol class="timeline">
+          <li><span class="when">Sekarang</span><div><h3>Putus kontak</h3><p>Tutup telepon atau chat. Jangan transfer lagi, jangan pasang aplikasi apa pun yang dikirim pelaku.</p></div></li>
+          <li><span class="when">Segera</span><div><h3>Hubungi bank kamu</h3><p>Lewat nomor di balik kartu atau aplikasi resmi. Minta blokir dan laporkan transaksinya.</p></div></li>
+          <li><span class="when">Sebelum 12 jam</span><div><h3>Lapor ke IASC</h3><p>Lewat iasc.ojk.go.id. Laporan yang lengkap mempercepat pemblokiran rekening pelaku. <a href="#panduan">Baca panduan lengkapnya</a>.</p></div></li>
+        </ol>
+        <div class="evidence">
+          <fieldset>
+            <legend>Bukti yang perlu kamu siapkan</legend>
+            <p class="count" id="evCount" aria-live="polite">0 dari 5 siap</p>
+            <label><input type="checkbox" class="ev"><span>Bukti transfer atau mutasi rekening</span></label>
+            <label><input type="checkbox" class="ev"><span>Nomor rekening tujuan dan nama pemiliknya</span></label>
+            <label><input type="checkbox" class="ev"><span>Nomor telepon atau akun pelaku</span></label>
+            <label><input type="checkbox" class="ev"><span>Tangkapan layar percakapan</span></label>
+            <label><input type="checkbox" class="ev"><span>Waktu kejadian, sedetail mungkin</span></label>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANDUAN MELAPOR -->
+  <section class="alt" id="panduan" aria-labelledby="panduanJudul">
+    <div class="wrap">
+      <h2 id="panduanJudul" class="sec-title reveal">Cara Melapor yang Benar</h2>
+      <p class="sec-sub reveal">Laporan yang cepat, lewat kanal resmi, dan datanya lengkap membuat rekening pelaku lebih cepat diblokir. Pertama, pilih kanal yang sesuai kasusmu.</p>
+
+      <div class="which reveal" aria-label="Pilih kanal laporan">
+        <div class="which-card">
+          <span class="which-tag">Uang sudah terkirim ke penipu</span>
+          <h3>Lapor ke IASC</h3>
+          <p>Untuk korban penipuan transaksi: fake call, belanja online, investasi bodong, kerja paruh waktu, dan sejenisnya. Tujuannya memblokir rekening pelaku secepat mungkin.</p>
+          <a class="btn" href="https://iasc.ojk.go.id" target="_blank" rel="noopener">Buka iasc.ojk.go.id</a>
+        </div>
+        <div class="which-card">
+          <span class="which-tag">Menemukan atau ditagih entitas ilegal</span>
+          <h3>Adukan ke Satgas PASTI (SIPASTI)</h3>
+          <p>Untuk mengadukan pinjol ilegal, investasi ilegal, atau gadai ilegal. Satu laporan untuk satu entitas. Setiap nomor rekening atau telepon yang diadukan wajib disertai bukti.</p>
+          <a class="btn" href="https://sipasti.ojk.go.id/form/laporan-pengaduan" target="_blank" rel="noopener">Buka formulir SIPASTI</a>
+        </div>
+      </div>
+      <p class="which-note reveal">Tertipu pinjol atau investasi ilegal dan uangmu sudah terkirim? Lakukan keduanya: IASC untuk dananya, SIPASTI untuk entitasnya.</p>
+
+      <h3 class="other-title reveal">Langkah lapor ke IASC</h3>
+      <div class="guide-steps">
+        <ol class="stepper reveal">
+          <li>
+            <h3>Hubungi bank atau e-wallet yang kamu pakai</h3>
+            <p>Telepon nomor di balik kartu atau lewat aplikasi resminya. Minta transaksi ditahan dan rekeningmu diamankan. Ini langkah tercepat untuk menahan dana.</p>
+          </li>
+          <li>
+            <h3>Buka iasc.ojk.go.id dengan mengetik alamatnya sendiri</h3>
+            <p>Laporan ke IASC hanya lewat situs resmi itu. Jangan buka tautan "IASC" yang dikirim lewat chat, SMS, atau iklan. Banyak situs palsu yang menirunya.</p>
+          </li>
+          <li>
+            <h3>Isi formulir dengan lengkap</h3>
+            <p>Siapkan identitasmu, kronologi kejadian, nomor rekening pelaku, nilai kerugian, dan bukti transaksi. Kronologi bisa disusun dengan alat bantu di bawah.</p>
+          </li>
+          <li>
+            <h3>Simpan bukti pengajuan</h3>
+            <p>Ambil tangkapan layar halaman konfirmasi setelah laporan terkirim. Simpan bersama semua bukti lain di satu folder.</p>
+          </li>
+          <li>
+            <h3>Ingin pelaku diproses pidana?</h3>
+            <p>Laporan pengaduan ke polisi bisa dibuat lewat sistem IASC juga, berkat kerja sama OJK dengan Bareskrim Polri.</p>
+          </li>
+        </ol>
+
+        <aside class="mistakes reveal" aria-labelledby="salahJudul" style="--flag-fill:#ffffff">
+          <h3 id="salahJudul">Kesalahan yang sering terjadi</h3>
+          <ul class="never">
+            <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Menunggu besok atau menunggu pelaku membalas. Setiap jam berharga.</li>
+            <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Melapor lewat tautan atau nomor yang dikirim orang lain.</li>
+            <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Menghapus chat dengan pelaku karena malu atau kesal.</li>
+            <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Membayar "jasa pemulihan dana". Itu penipuan kedua.</li>
+            <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Menulis kronologi tanpa tanggal, jam, dan nominal yang jelas.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Kronologi builder: runs only in the browser, nothing is sent or stored -->
+      <div class="kron reveal" id="kronologi">
+        <div class="kron-head">
+          <h3>Bantu susun kronologi</h3>
+          <p>Isi yang kamu tahu, lalu salin hasilnya ke formulir IASC. Data ini hanya diproses di perangkatmu, tidak dikirim atau disimpan.</p>
+        </div>
+        <form class="kron-form" id="kronForm" novalidate>
+          <div class="f"><label for="kWaktu">Tanggal &amp; jam kejadian <span class="req">wajib</span></label><input id="kWaktu" type="datetime-local" required></div>
+          <div class="f"><label for="kKanal">Pelaku menghubungi lewat</label>
+            <select id="kKanal"><option>Telepon</option><option>WhatsApp</option><option>SMS</option><option>Media sosial</option><option>Marketplace</option><option>Situs web / aplikasi</option><option>Lainnya</option></select></div>
+          <div class="f"><label for="kKontak">Nomor / akun pelaku</label><input id="kKontak" type="text" placeholder="Contoh: 0812-xxxx-xxxx"></div>
+          <div class="f"><label for="kNominal">Total uang yang ditransfer (Rp) <span class="req">wajib</span></label><input id="kNominal" type="text" inputmode="numeric" placeholder="Contoh: 2500000" required></div>
+          <div class="f"><label for="kBank">Bank / e-wallet tujuan</label><input id="kBank" type="text" placeholder="Contoh: Bank X"></div>
+          <div class="f"><label for="kRek">Nomor rekening &amp; nama pemilik tujuan <span class="req">wajib</span></label><input id="kRek" type="text" placeholder="Contoh: 1234567890 a.n. Nama" required></div>
+          <div class="f full"><label for="kCerita">Apa yang terjadi? <span class="req">wajib</span></label><textarea id="kCerita" rows="4" required placeholder="Contoh: Pelaku mengaku dari bank, bilang rekening saya akan diblokir, lalu meminta kode OTP."></textarea></div>
+          <div class="f full kron-actions">
+            <button class="btn" type="submit">Susun kronologi</button>
+            <button class="btn btn-outline" type="reset">Kosongkan</button>
+            <p class="kron-err" id="kronErr" role="alert"></p>
+          </div>
+        </form>
+        <div class="kron-out" id="kronOut" hidden>
+          <label for="kronText">Kronologi siap disalin</label>
+          <textarea id="kronText" rows="9" readonly></textarea>
+          <div class="kron-actions">
+            <button class="btn" type="button" id="kronCopy">Salin kronologi</button>
+            <a class="btn btn-outline" href="https://iasc.ojk.go.id" target="_blank" rel="noopener">Buka iasc.ojk.go.id</a>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="other-title reveal">Kanal lain sesuai kasusmu</h3>
+      <div class="other reveal">
+        <div><b>Pinjol, investasi, atau gadai ilegal</b><p>Adukan lewat <a href="https://sipasti.ojk.go.id/form/laporan-pengaduan" target="_blank" rel="noopener">formulir SIPASTI</a>. Untuk cek legalitas, hubungi Kontak OJK 157.</p></div>
+        <div><b>Mau cek atau melaporkan rekening penipu</b><p>Gunakan cekrekening.id dari Komdigi: cek nomor rekening sebelum transfer, atau laporkan dengan bukti percakapan.</p></div>
+        <div><b>Ancaman atau penyebaran data</b><p>Simpan tangkapan layar ancaman, lalu buat laporan pengaduan polisi lewat sistem IASC.</p></div>
+        <div><b>Butuh pendampingan</b><p>Lihat <a href="#layanan">layanan konsultasi hukum dan psikolog</a> untuk korban.</p></div>
+      </div>
+      <p class="src reveal">Sumber: <a href="https://www.antaranews.com/berita/4743805/satgas-pasti-waspadai-penipuan-website-mengatasnamakan-iasc/" target="_blank" rel="noopener">Antara</a> · <a href="https://katadata.co.id/finansial/keuangan/6a4324b291318/korban-scam-tak-tahu-harus-lapor-ke-mana-kenali-layanan-iasc" target="_blank" rel="noopener">Katadata</a> · <a href="https://investortrust.id/financial/91351/korban-scam-kini-lebih-mudah-lapor-polisi-dan-urus-pengembalian-dana-lewat-sistem-iasc" target="_blank" rel="noopener">Investortrust</a> · <a href="https://rri.co.id/bengkulu/ekonomi/keuangan/2599265/cekrekeningid-bantu-cegah-penipuan" target="_blank" rel="noopener">RRI</a></p>
+    </div>
+  </section>
+
+  <!-- LAYANAN PENDAMPINGAN (data diisi di SERVICES pada script bawah) -->
+  <section id="layanan" aria-labelledby="layananJudul">
+    <div class="wrap">
+      <h2 id="layananJudul" class="sec-title reveal">Layanan Pendampingan Korban</h2>
+      <p class="sec-sub reveal">Kehilangan uang karena penipuan bisa berdampak pada urusan hukum dan juga kesehatan mental. Kamu tidak harus menghadapinya sendirian.</p>
+      <div class="svc-grid" id="svcGrid"></div>
+      <p class="svc-note">Detail layanan, jadwal, dan kontak masih menunggu konfirmasi mitra. Tombol akan aktif setelah datanya tersedia.</p>
+    </div>
+  </section>
+
+  <!-- CEK 2L -->
+  <section id="cek" aria-labelledby="cekJudul">
+    <div class="wrap">
+      <h2 id="cekJudul" class="sec-title reveal">Sebelum Percaya, Ingat 2L</h2>
+      <div class="pocket reveal">
+        <div class="yes">
+          <h3>Legal &amp; Logis</h3>
+          <div class="ll">
+            <div><b>L</b><p><strong>Legal</strong>Apakah perusahaannya berizin dan diawasi OJK? Tanyakan ke Kontak OJK 157.</p></div>
+            <div><b>L</b><p><strong>Logis</strong>Untung pasti, besar, dan cepat itu tidak masuk akal. Investasi sungguhan selalu punya risiko.</p></div>
+          </div>
+        </div>
+        <div class="no" style="--flag-fill:#ffffff">
+          <h3>Petugas resmi tidak pernah</h3>
+          <ul class="never">
+            <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Meminta kode OTP, PIN, CVV, atau password</li>
+            <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Menyuruh pindahkan uang ke "rekening aman"</li>
+            <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Meminta biaya untuk mengembalikan dana korban</li>
+            <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Mengirim file .APK lewat WhatsApp</li>
+            <li><span class="flag" aria-hidden="true"><svg><use href="#flag"/></svg></span>Memaksamu memutuskan saat itu juga</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KANAL: Tautan Pintas-style grid -->
+  <section class="alt" id="kanal" aria-labelledby="kanalJudul">
+    <div class="wrap reveal">
+      <h2 id="kanalJudul" class="sec-title">Kontak Resmi</h2>
+      <p class="sec-sub">Pastikan nomor dan alamatnya persis sama. Penipu sering membuat versi tiruannya.</p>
+      <div class="tiles">
+        <div class="tile"><span class="ic" aria-hidden="true">157</span><span class="k">Telepon Kontak OJK</span><span class="v">157</span>
+          <span class="acts"><a class="btn btn-sm" href="tel:157">Telepon</a><button class="btn btn-outline btn-sm" type="button" data-copy="157">Salin</button></span></div>
+        <div class="tile"><span class="ic" aria-hidden="true">WA</span><span class="k">WhatsApp OJK</span><span class="v">081-157-157-157</span>
+          <span class="acts"><button class="btn btn-outline btn-sm" type="button" data-copy="081157157157">Salin nomor</button></span></div>
+        <div class="tile"><span class="ic" aria-hidden="true">IASC</span><span class="k">Lapor penipuan</span><span class="v">iasc.ojk.go.id</span>
+          <span class="acts"><a class="btn btn-sm" href="https://iasc.ojk.go.id" target="_blank" rel="noopener">Buka situs IASC</a></span></div>
+        <div class="tile"><span class="ic" aria-hidden="true">@</span><span class="k">Email pengaduan konsumen</span><span class="v">konsumen@ojk.go.id</span>
+          <span class="acts"><a class="btn btn-sm" href="mailto:konsumen@ojk.go.id">Kirim email</a><button class="btn btn-outline btn-sm" type="button" data-copy="konsumen@ojk.go.id">Salin</button></span></div>
+        <div class="tile"><span class="ic" aria-hidden="true">PASTI</span><span class="k">Adukan entitas ilegal</span><span class="v">sipasti.ojk.go.id</span>
+          <span class="acts"><a class="btn btn-sm" href="https://sipasti.ojk.go.id/form/laporan-pengaduan" target="_blank" rel="noopener">Buka formulir SIPASTI</a></span></div>
+        <div class="tile"><span class="ic" aria-hidden="true">@</span><span class="k">Email Satgas PASTI</span><span class="v">satgaspasti@ojk.go.id</span>
+          <span class="acts"><a class="btn btn-sm" href="mailto:satgaspasti@ojk.go.id">Kirim email</a><button class="btn btn-outline btn-sm" type="button" data-copy="satgaspasti@ojk.go.id">Salin</button></span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h2>Satgas PASTI</h2>
+      <p>Satuan Tugas Pemberantasan Aktivitas Keuangan Ilegal. Halaman ini adalah prototipe kampanye edukasi, bukan situs resmi OJK. Angka diambil dari pemberitaan dan siaran pers OJK hingga November 2026, dengan tautan sumber di tiap angka.</p>
+    </div>
+    <div>
+      <h2>Hubungi Kami</h2>
+      <ul>
+        <li>Telepon: <a href="tel:157">157</a></li>
+        <li>WhatsApp: 081 157 157 157</li>
+        <li>Email: <a href="mailto:konsumen@ojk.go.id">konsumen@ojk.go.id</a></li>
+        <li>Lapor penipuan: <a href="https://iasc.ojk.go.id" target="_blank" rel="noopener">iasc.ojk.go.id</a></li>
+        <li>Adukan entitas ilegal: <a href="https://sipasti.ojk.go.id/form/laporan-pengaduan" target="_blank" rel="noopener">sipasti.ojk.go.id</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Di Halaman Ini</h2>
+      <ul>
+        <li><a href="game/">Scam Call Simulator</a></li>
+        <li><a href="#penelepon">Modus penipuan</a></li>
+        <li><a href="#lapor">Cara lapor</a></li>
+        <li><a href="#panduan">Panduan melapor &amp; susun kronologi</a></li>
+        <li><a href="#layanan">Konsultasi hukum &amp; psikolog</a></li>
+        <li><a href="dashboard.html">Dashboard dampak (internal)</a></li>
+        <li><a href="poster.html">Poster QR untuk acara</a></li>
+        <li><a href="#cek">Cek 2L</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <div class="wrap"><span>Prototipe kampanye Satgas PASTI · bukan situs resmi OJK</span><span>Skenario simulator bersifat fiktif</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="game/characters.js"></script>
+<script src="game/scenarios.js"></script>
+<script src="game/analytics.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* Hero phone */
+  $("heroAvatar").innerHTML = renderAvatar("rina", 108);
+  $("heroDecline").addEventListener("click", function () {
+    $("heroPhone").classList.add("quiet");
+    $("phoneMsg").innerHTML = "<strong>Refleks bagus.</strong> Nomor asing yang mengaku bank? Tolak, lalu telepon balik lewat nomor di kartumu. Mau tahu skrip yang biasa mereka pakai? Tekan Angkat.";
+  });
+
+  /* Anonymous count of clicks to official reporting channels and the game */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !window.PastiAnalytics) return;
+    var h = a.getAttribute("href"), to =
+      h.indexOf("iasc.ojk") > -1 ? "iasc" : h.indexOf("sipasti.ojk") > -1 ? "sipasti" :
+      h.indexOf("tel:157") === 0 ? "tel157" : h.indexOf("game/") === 0 ? "game" : null;
+    if (to) window.PastiAnalytics.track("cta", { to: to, from: "landing" });
+  });
+
+  /* Larger text (for older readers); remembered on this device only */
+  var tb = $("textBtn");
+  function setBig(on) {
+    document.documentElement.classList.toggle("big-text", on);
+    tb.setAttribute("aria-pressed", String(on));
+    tb.title = on ? "Kembalikan ukuran teks" : "Perbesar ukuran teks";
+    try { localStorage.setItem("pasti_bigtext", on ? "1" : "0"); } catch (e) {}
+  }
+  try { if (localStorage.getItem("pasti_bigtext") === "1") setBig(true); } catch (e) {}
+  tb.addEventListener("click", function () { setBig(!document.documentElement.classList.contains("big-text")); });
+
+  /* Mobile menu */
+  var menuBtn = $("menuBtn"), links = $("navLinks");
+  function closeMenu() { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.textContent = "Menu"; }
+  menuBtn.addEventListener("click", function () {
+    var open = !links.classList.contains("open");
+    links.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "Tutup" : "Menu";
+  });
+  links.addEventListener("click", function (e) { if (e.target.tagName === "A") closeMenu(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && links.classList.contains("open")) { closeMenu(); menuBtn.focus(); } });
+
+  /* Roster from the same data the game uses */
+  var box = $("contacts");
+  if (window.SCENARIOS && window.CHARACTERS) {
+    document.querySelectorAll(".n-sc").forEach(function (el) { el.textContent = SCENARIOS.length; });
+    box.innerHTML = SCENARIOS.map(function (s) {
+      var c = CHARACTERS[s.char];
+      var first = s.beats[s.start].lines[0].t;
+      return '<li class="contact reveal">' +
+        '<div class="contact-top">' + renderAvatar(s.char, 52) + '<div><div class="nm">' + esc(s.title) + '</div><div class="md">' + esc(s.modus) + " · " + esc(c.name) + "</div></div></div>" +
+        '<p class="bubble">' + esc(first) + "</p>" +
+        '<a class="btn btn-sm" href="game/?s=' + s.id + '">Latih telepon ini</a></li>';
+    }).join("");
+  } else {
+    box.innerHTML = '<li class="contact"><p>Daftar penelepon gagal dimuat. <a href="game/">Buka simulator langsung</a>.</p></li>';
+  }
+
+  /*
+   * LAYANAN PENDAMPINGAN
+   * Isi field bertanda null saat data dari mitra sudah dikonfirmasi.
+   * contact.href: "https://wa.me/62xxxxxxxxxx", "mailto:...", atau link booking.
+   * Selama contact.href null, tombol tampil nonaktif dengan label "Segera tersedia".
+   */
+  var SERVICES = [
+    {
+      id: "hukum",
+      title: "Konsultasi Hukum",
+      provider: "Kavacha Law Firm",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M12 5l-1-2h2z"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>',
+      intro: "Untuk korban yang perlu memahami langkah hukum setelah tertipu.",
+      topics: [
+        "Membuat laporan polisi dan menyusun kronologi kejadian",
+        "Menghadapi ancaman dan penyebaran data oleh pinjol ilegal",
+        "Peluang menuntut kembali dana yang hilang"
+      ],
+      details: { jadwal: null, biaya: null, cara: null },
+      contact: { href: null, label: "Hubungi Kavacha Law Firm" }
+    },
+    {
+      id: "psikolog",
+      title: "Konsultasi Psikolog",
+      provider: null,
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 15.5s-3.5-2-3.5-4.3A1.9 1.9 0 0 1 12 10a1.9 1.9 0 0 1 3.5 1.2c0 2.3-3.5 4.3-3.5 4.3z"/></svg>',
+      intro: "Untuk korban yang merasa cemas, malu, atau terus menyalahkan diri setelah tertipu.",
+      topics: [
+        "Mengelola rasa cemas, marah, dan malu",
+        "Memulihkan kepercayaan diri setelah kehilangan uang",
+        "Pendampingan untuk keluarga korban"
+      ],
+      details: { jadwal: null, biaya: null, cara: null },
+      contact: { href: null, label: "Jadwalkan konsultasi" },
+      urgent: "Kalau kamu atau orang terdekat berpikir untuk menyakiti diri sendiri, segera hubungi nomor darurat 112."
+    }
+  ];
+  var svcLabels = { jadwal: "Jadwal", biaya: "Biaya", cara: "Cara konsultasi" };
+  $("svcGrid").innerHTML = SERVICES.map(function (s) {
+    var rows = Object.keys(svcLabels).map(function (k) {
+      var v = s.details[k];
+      return "<div><dt>" + svcLabels[k] + "</dt><dd" + (v ? ">" + esc(v) : ' class="tbd">Menunggu konfirmasi') + "</dd></div>";
+    }).join("");
+    var cta = s.contact.href
+      ? '<a class="btn" href="' + esc(s.contact.href) + '" target="_blank" rel="noopener">' + esc(s.contact.label) + "</a>"
+      : '<button class="btn" type="button" disabled aria-describedby="svc-' + s.id + '-soon">' + esc(s.contact.label) + '</button><span class="soon" id="svc-' + s.id + '-soon">Segera tersedia</span>';
+    return '<article class="svc reveal" id="svc-' + s.id + '">' +
+      '<div class="svc-head"><span class="svc-ic" aria-hidden="true">' + s.icon + "</span><div><h3>" + esc(s.title) + "</h3>" +
+      '<p class="svc-prov">' + (s.provider ? "bersama " + esc(s.provider) : "Psikolog mitra: menunggu konfirmasi") + "</p></div></div>" +
+      '<p class="svc-intro">' + esc(s.intro) + "</p>" +
+      '<ul class="svc-topics">' + s.topics.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
+      '<dl class="svc-dl">' + rows + "</dl>" +
+      (s.urgent ? '<p class="svc-urgent">' + esc(s.urgent) + ' <a href="tel:112">Telepon 112</a></p>' : "") +
+      '<div class="svc-cta">' + cta + "</div></article>";
+  }).join("");
+
+  /* Kronologi builder: client-side only, nothing leaves the browser */
+  var kf = $("kronForm");
+  function val(id) { return $(id).value.trim(); }
+  kf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var need = [["kWaktu", "tanggal & jam"], ["kNominal", "total uang"], ["kRek", "rekening tujuan"], ["kCerita", "apa yang terjadi"]];
+    var missing = need.filter(function (n) { var el = $(n[0]); var bad = !el.value.trim(); el.setAttribute("aria-invalid", String(bad)); return bad; });
+    if (missing.length) {
+      $("kronErr").textContent = "Lengkapi dulu: " + missing.map(function (m) { return m[1]; }).join(", ") + ".";
+      $(missing[0][0]).focus();
+      return;
+    }
+    $("kronErr").textContent = "";
+    var d = new Date(val("kWaktu"));
+    var when = isNaN(d) ? val("kWaktu") : d.toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" });
+    var n = parseInt(val("kNominal").replace(/\D/g, ""), 10);
+    var nominal = isNaN(n) ? val("kNominal") : "Rp" + n.toLocaleString("id-ID");
+    var lines = [
+      "KRONOLOGI KEJADIAN",
+      "Waktu kejadian: " + when,
+      "Pelaku menghubungi lewat: " + $("kKanal").value + (val("kKontak") ? " (" + val("kKontak") + ")" : ""),
+      "",
+      "Ringkasan kejadian:",
+      val("kCerita"),
+      "",
+      "Transaksi:",
+      "- Total yang ditransfer: " + nominal,
+      "- Rekening tujuan: " + (val("kBank") ? val("kBank") + ", " : "") + val("kRek"),
+      "",
+      "Bukti terlampir: bukti transfer/mutasi, tangkapan layar percakapan, nomor/akun pelaku."
+    ];
+    $("kronText").value = lines.join("\n");
+    $("kronOut").hidden = false;
+    $("kronText").focus();
+  });
+  kf.addEventListener("reset", function () {
+    $("kronOut").hidden = true; $("kronErr").textContent = "";
+    kf.querySelectorAll("[aria-invalid]").forEach(function (el) { el.removeAttribute("aria-invalid"); });
+  });
+  $("kronCopy").addEventListener("click", function () {
+    var v = $("kronText").value;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(v).then(function () { say("Kronologi tersalin. Tempel di formulir IASC."); }, function () { $("kronText").select(); say("Gagal menyalin otomatis. Teks sudah dipilih, salin manual."); });
+    } else { $("kronText").select(); say("Teks sudah dipilih, salin manual."); }
+  });
+
+  /* Evidence checklist */
+  var evs = document.querySelectorAll(".ev");
+  function count() {
+    var n = 0; evs.forEach(function (e) { if (e.checked) n++; });
+    var el = $("evCount");
+    el.textContent = n === evs.length ? "Semua siap. Lanjutkan lapor lewat kanal resmi di bawah." : n + " dari " + evs.length + " siap";
+    el.classList.toggle("done", n === evs.length);
+  }
+  evs.forEach(function (e) { e.addEventListener("change", count); });
+
+  /* Copy buttons */
+  var toast = $("toast"), tt;
+  function say(msg) { toast.textContent = msg; toast.hidden = false; clearTimeout(tt); tt = setTimeout(function () { toast.hidden = true; }, 2200); }
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-copy");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(v).then(function () { say("Tersalin: " + v); }, function () { say("Gagal menyalin. Catat manual: " + v); });
+      } else { say("Salin manual: " + v); }
+    });
+  });
+
+  /* Reveal per block */
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    els.forEach(function (el) { io.observe(el); });
+  } else { els.forEach(function (el) { el.classList.add("in"); }); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+---
+import HipmiPage from "../layouts/HipmiPage.astro";
+import { DIRECTORY, DIRECTORY_CATS, PARTNERS } from "../data/hipmi.js";
+---
+<HipmiPage title="Direktori & Kolaborasi · HIPMI Kota Malang" description="Direktori bisnis anggota dan mitra kolaborasi HIPMI Kota Malang." current="direktori" heading="Direktori & Kolaborasi" intro="Bisnis dalam jejaring HIPMI dan pemangku kepentingan yang berkolaborasi.">
+    <!-- DIRECTORY -->
+    <section id="direktori" aria-labelledby="dirJudul">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><h2 id="dirJudul">Bisnis dalam Jejaring.</h2><p class="lede">Pratinjau direktori · Profil contoh akan diganti dengan data anggota yang telah dikonfirmasi.</p></div>
+          <p class="lede" style="max-width:30ch">Jelajahi beragam bidang usaha dalam satu ekosistem kolaborasi.</p>
+        </div>
+        <div class="dir-tools reveal">
+          <label class="search"><span aria-hidden="true">⌕</span><span class="sr">Cari bisnis atau nama pengusaha</span><input id="dirSearch" type="search" placeholder="Cari bisnis atau nama pengusaha" /></label>
+          <div class="chips" role="group" aria-label="Saring bidang usaha">
+            {DIRECTORY_CATS.map((c, i) => <button class="chip" type="button" data-cat={c} aria-pressed={i === 0 ? "true" : "false"}>{c}</button>)}
+          </div>
+        </div>
+        <div class="dir reveal" id="dirList">
+          {DIRECTORY.map((b) => (
+            <article class="biz" data-cat={b.cat} data-q={`${b.t} ${b.owner || ""} ${b.d}`.toLowerCase()}>
+              <div class="top"><span class="init" aria-hidden="true">{b.init}</span><span class="cat">{b.cat}</span></div>
+              <h3>{b.t}</h3>
+              <p>{b.d}</p>
+              <p class="owner">{b.owner ? b.owner : <span class="sample">Profil usaha contoh</span>}</p>
+            </article>
+          ))}
+        </div>
+        <p class="empty-note" id="dirEmpty" hidden>Tidak ada bisnis yang cocok. Coba kata kunci lain.</p>
+        <div class="dir-cta reveal"><span>Bisnis Anda bisa menjadi awal kolaborasi berikutnya.</span><a href="/#keanggotaan" class="btn">Jadi Bagian dari Jejaring</a></div>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="pale" id="kolaborasi" aria-labelledby="kolabJudul">
+      <div class="wrap">
+        <div class="sec-head reveal"><div><h2 id="kolabJudul">Kolaborasi untuk Malang.</h2><p class="lede">Pertemuan dunia usaha dan pemangku kepentingan.</p></div><a href="#kontak" class="btn btn-line">Jajaki Kolaborasi</a></div>
+        <div class="partners reveal">
+          {PARTNERS.map((p) => p.href ? (
+            <a class="partner" href={p.href}><p class="k">{p.k}</p><h3>{p.t}</h3><p>{p.d}</p></a>
+          ) : (
+            <div class="partner"><p class="k">{p.k}</p><h3>{p.t}</h3><p>{p.d}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+</HipmiPage>

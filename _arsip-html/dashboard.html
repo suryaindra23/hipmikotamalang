@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Dampak · Scam Call Simulator</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .dash-head { background: var(--grey); padding: 40px 0 28px; }
+    .dash-head h1 { font-size: clamp(26px, 3vw, 36px); color: var(--red); }
+    .dash-head p { margin-top: 8px; color: var(--muted); max-width: 72ch; }
+    .src-banner { margin-top: 16px; display: inline-block; font-size: 13.5px; font-weight: 600; background: var(--white); border-left: 4px solid var(--red); padding: 10px 14px; border-radius: 0 8px 8px 0; color: var(--black); }
+    .dash { padding: 32px 0 72px; }
+    .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    .kpi { border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+    .kpi b { display: block; font-size: 30px; font-weight: 800; color: var(--black); line-height: 1.1; }
+    .kpi span { display: block; font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+    .panel { border: 1px solid var(--line); border-radius: var(--r); padding: 22px; position: relative; }
+    .panel h2 { font-size: 17px; color: var(--black); }
+    .panel .hint { font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
+    .hbar { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr) 74px; gap: 12px; align-items: center; padding: 6px 0; font-size: 14px; }
+    .hbar .nm { color: var(--black); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hbar .track { height: 16px; background: var(--grey); border-radius: 0 4px 4px 0; cursor: default; }
+    .hbar .fill { height: 100%; background: var(--red); border-radius: 0 4px 4px 0; min-width: 2px; }
+    .hbar .val { text-align: right; font-weight: 700; color: var(--black); font-variant-numeric: tabular-nums; }
+    .hbar:hover .fill, .hbar:focus-within .fill { background: var(--red-dark); }
+    .tip { position: fixed; pointer-events: none; background: var(--black); color: var(--white); font-size: 13px; padding: 8px 10px; border-radius: 6px; z-index: 50; max-width: 260px; }
+    .tip[hidden] { display: none; }
+    details { margin-top: 14px; font-size: 14px; }
+    summary { font-weight: 600; color: var(--red); min-height: 32px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; }
+    td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .wide { grid-column: 1 / -1; }
+    .empty { border: 2px dashed var(--line); border-radius: var(--r); padding: 40px 24px; text-align: center; color: var(--muted); }
+    .empty h2 { color: var(--black); font-size: 20px; margin-bottom: 8px; }
+    .empty .btn { margin-top: 16px; }
+    .tools { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+    dialog { border: 0; border-radius: var(--r); padding: 24px; max-width: 420px; font-family: var(--font); }
+    dialog::backdrop { background: rgba(0,0,0,.45); }
+    dialog h2 { font-size: 18px; color: var(--black); }
+    dialog p { margin: 8px 0 18px; color: var(--muted); }
+    dialog .row { display: flex; gap: 10px; justify-content: flex-end; }
+    @media (max-width: 1000px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .panels { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hbar { grid-template-columns: minmax(0, 1fr) 64px; } .hbar .track { grid-column: 1 / -1; grid-row: 2; } }
+  </style>
+</head>
+<body>
+<header class="nav">
+  <nav class="wrap" aria-label="Navigasi">
+    <a href="./" class="brand"><span class="brand-txt"><b>Satgas PASTI</b><span>Dashboard dampak · internal</span></span></a>
+    <div class="nav-links" style="display:flex"><a href="./">Kembali ke beranda</a></div>
+  </nav>
+</header>
+
+<main id="konten">
+  <section class="dash-head">
+    <div class="wrap">
+      <h1>Dashboard Dampak Scam Call Simulator</h1>
+      <p>Ringkasan anonim dari permainan: modus mana yang paling sering membuat pemain tertipu, red flag mana yang paling sering terlewat, dan berapa banyak yang menuju kanal lapor resmi. Tidak ada data pribadi yang dicatat.</p>
+      <p class="src-banner" id="srcBanner"></p>
+    </div>
+  </section>
+
+  <section class="dash" aria-live="polite">
+    <div class="wrap" id="dashBody">
+      <p>Memuat data…</p>
+    </div>
+  </section>
+</main>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<dialog id="confirmDlg" aria-labelledby="dlgT">
+  <h2 id="dlgT">Hapus data di perangkat ini?</h2>
+  <p>Semua catatan permainan yang tersimpan di browser ini akan dihapus dan tidak bisa dikembalikan. Data di server (kalau sudah tersambung) tidak terpengaruh.</p>
+  <div class="row">
+    <button class="btn btn-outline btn-sm" type="button" id="dlgNo">Batal</button>
+    <button class="btn btn-sm" type="button" id="dlgYes">Hapus data</button>
+  </div>
+</dialog>
+
+<script src="game/characters.js"></script>
+<script src="game/scenarios.js"></script>
+<script src="game/analytics.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+  var A = window.PastiAnalytics, SC = window.SCENARIOS;
+  var body = $("dashBody");
+
+  if (!A || !SC) { body.innerHTML = '<div class="empty"><h2>Data gagal dimuat</h2><p>File pencatatan atau skenario tidak ditemukan. Muat ulang halaman.</p></div>'; return; }
+  $("srcBanner").textContent = A.remote()
+    ? "Sumber: server pencatatan (semua pemain) + salinan di perangkat ini."
+    : "Sumber: perangkat ini saja. Untuk data semua pemain, isi ENDPOINT di game/analytics.js.";
+
+  function render() {
+    var ev = A.all();
+    var outs = ev.filter(function (e) { return e.t === "outcome"; });
+    if (!outs.length) {
+      body.innerHTML = '<div class="empty"><h2>Belum ada data permainan</h2><p>Mainkan simulator di perangkat ini, atau sambungkan ENDPOINT untuk mengumpulkan data semua pemain.</p><a class="btn" href="game/">Buka simulator</a></div>' + tools();
+      bindTools(); return;
+    }
+    var title = {}; SC.forEach(function (s) { title[s.id] = s.title; });
+    var lost = outs.filter(function (o) { return !o.win; }).length;
+    var flagsGot = outs.reduce(function (a, o) { return a + (o.got || 0); }, 0);
+    var flagsShown = outs.reduce(function (a, o) { return a + (o.shown || 0); }, 0);
+    var hinted = outs.filter(function (o) { return o.hint; }).length;
+    var sessions = {}; ev.forEach(function (e) { sessions[e.sid] = 1; });
+    var cta = ev.filter(function (e) { return e.t === "cta" && (e.to === "iasc" || e.to === "sipasti"); }).length;
+
+    // Per-scenario lose rate
+    var by = {};
+    outs.forEach(function (o) { var b = by[o.s] = by[o.s] || { n: 0, lose: 0 }; b.n++; if (!o.win) b.lose++; });
+    var rows = Object.keys(by).map(function (k) { return { k: title[k] || k, n: by[k].n, lose: by[k].lose, p: pct(by[k].lose, by[k].n) }; })
+      .sort(function (a, b) { return b.p - a.p || b.n - a.n; });
+
+    // Per age group lose rate (only self-reported)
+    var ages = ["<18", "18-25", "26-35", "36-50", ">50"], ageLbl = { "<18": "Di bawah 18", "18-25": "18–25", "26-35": "26–35", "36-50": "36–50", ">50": "Di atas 50" };
+    var ag = {}; outs.forEach(function (o) { if (!o.age) return; var b = ag[o.age] = ag[o.age] || { n: 0, lose: 0 }; b.n++; if (!o.win) b.lose++; });
+    var ageRows = ages.filter(function (a) { return ag[a]; }).map(function (a) { return { k: ageLbl[a], n: ag[a].n, lose: ag[a].lose, p: pct(ag[a].lose, ag[a].n) }; });
+
+    // Most missed red flags
+    var miss = {}; outs.forEach(function (o) { (o.missed || []).forEach(function (m) { var key = o.s + "|" + m; miss[key] = (miss[key] || 0) + 1; }); });
+    var missRows = Object.keys(miss).map(function (k) { var p = k.split("|"); return { s: title[p[0]] || p[0], line: p.slice(1).join("|"), c: miss[k] }; })
+      .sort(function (a, b) { return b.c - a.c; }).slice(0, 8);
+
+    // Report mini-game
+    var reps = ev.filter(function (e) { return e.t === "report"; });
+    var repOk = reps.filter(function (r) { return r.ok; });
+    var avgUsed = repOk.length ? (repOk.reduce(function (a, r) { return a + r.used; }, 0) / repOk.length).toFixed(1).replace(".", ",") : "–";
+
+    body.innerHTML =
+      '<div class="kpis">' +
+        kpi(Object.keys(sessions).length, "sesi bermain") +
+        kpi(outs.length, "telepon dimainkan") +
+        kpi(pct(lost, outs.length) + "%", "telepon berakhir tertipu") +
+        kpi(pct(flagsGot, flagsShown) + "%", "red flag berhasil ditemukan") +
+        kpi(cta, "klik ke IASC / SIPASTI dari landing") +
+      "</div>" +
+      '<div class="panels">' +
+        panel("Persentase tertipu per modus", "Diurutkan dari yang paling sering membuat pemain tertipu. Ini kandidat tema kampanye.", bars(rows), table(["Modus", "Tertipu", "Dimainkan", "%"], rows.map(function (r) { return [r.k, r.lose, r.n, r.p + "%"]; }))) +
+        panel("Persentase tertipu per kelompok usia", "Hanya dari pemain yang mengisi usia secara sukarela.", ageRows.length ? bars(ageRows) : '<p class="hint">Belum ada pemain yang mengisi kelompok usia.</p>', ageRows.length ? table(["Usia", "Tertipu", "Dimainkan", "%"], ageRows.map(function (r) { return [r.k, r.lose, r.n, r.p + "%"]; })) : "") +
+        '<div class="panel wide"><h2>Red flag yang paling sering terlewat</h2><p class="hint">Kalimat penipu yang paling jarang dikenali pemain. Bahan materi edukasi berikutnya.</p>' +
+          (missRows.length ? table(["Kalimat penipu", "Skenario", "Terlewat"], missRows.map(function (r) { return ['"' + r.line + '"', r.s, r.c]; }), true) : '<p class="hint">Belum ada red flag yang terlewat.</p>') + "</div>" +
+        '<div class="panel"><h2>Simulasi lapor</h2><p class="hint">Mini-game bersama Pak Farid saat pemain tertipu.</p>' +
+          '<div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + kpi(reps.length ? pct(repOk.length, reps.length) + "%" : "–", "selesai sebelum golden time habis") + kpi(avgUsed + (repOk.length ? " jam" : ""), "rata-rata waktu menyusun langkah") + "</div></div>" +
+        '<div class="panel"><h2>Bantuan Pak Hudi</h2><p class="hint">Seberapa sering pemain butuh petunjuk.</p>' +
+          '<div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + kpi(pct(hinted, outs.length) + "%", "telepon memakai petunjuk") + kpi(hinted, "total petunjuk dipakai") + "</div></div>" +
+      "</div>" + tools();
+    bindTools(); bindTips();
+  }
+
+  function kpi(v, l) { return '<div class="kpi"><b>' + esc(v) + "</b><span>" + esc(l) + "</span></div>"; }
+  function panel(h, hint, chart, tbl) { return '<div class="panel"><h2>' + esc(h) + '</h2><p class="hint">' + esc(hint) + "</p>" + chart + (tbl ? "<details><summary>Lihat sebagai tabel</summary>" + tbl + "</details>" : "") + "</div>"; }
+  function bars(rows) {
+    return '<div role="list">' + rows.map(function (r) {
+      var tip = r.k + ": tertipu " + r.lose + " dari " + r.n + " telepon";
+      return '<div class="hbar" role="listitem" data-tip="' + esc(tip) + '"><span class="nm" title="' + esc(r.k) + '">' + esc(r.k) + '</span>' +
+        '<span class="track" aria-hidden="true"><span class="fill" style="display:block;width:' + r.p + '%"></span></span>' +
+        '<span class="val">' + r.p + "%</span></div>";
+    }).join("") + "</div>";
+  }
+  function table(head, rows, firstWide) {
+    return "<table><thead><tr>" + head.map(function (h, i) { return "<th" + (i && !(firstWide && i === 1) ? ' style="text-align:right"' : "") + ">" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return "<td" + (i && !(firstWide && i === 1) ? ' class="n"' : "") + ">" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>";
+  }
+  function tools() {
+    return '<div class="tools"><button class="btn btn-outline btn-sm" type="button" id="dlCsv">Unduh CSV</button>' +
+      '<button class="btn btn-outline btn-sm" type="button" id="dlJson">Unduh JSON</button>' +
+      '<button class="btn btn-outline btn-sm" type="button" id="clearBtn">Hapus data perangkat ini</button></div>';
+  }
+  function download(name, text, type) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function bindTools() {
+    var ev = A.all();
+    $("dlJson").addEventListener("click", function () { download("pasti-events.json", JSON.stringify(ev, null, 2), "application/json"); });
+    $("dlCsv").addEventListener("click", function () {
+      var cols = ["t", "at", "sid", "age", "s", "win", "got", "shown", "hint", "ok", "used", "to", "score", "pct", "missed"];
+      var csv = [cols.join(",")].concat(ev.map(function (e) {
+        return cols.map(function (c) { var v = e[c]; if (c === "at" && v) v = new Date(v).toISOString(); if (Array.isArray(v)) v = v.join(" | "); v = v == null ? "" : String(v); return '"' + v.replace(/"/g, '""') + '"'; }).join(",");
+      })).join("\n");
+      download("pasti-events.csv", csv, "text/csv");
+    });
+    $("clearBtn").addEventListener("click", function () { $("confirmDlg").showModal(); });
+  }
+  $("dlgNo").addEventListener("click", function () { $("confirmDlg").close(); });
+  $("dlgYes").addEventListener("click", function () { A.clear(); $("confirmDlg").close(); render(); });
+
+  var tip = $("tip");
+  function bindTips() {
+    document.querySelectorAll(".hbar").forEach(function (el) {
+      el.addEventListener("mousemove", function (e) { tip.textContent = el.getAttribute("data-tip"); tip.hidden = false; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+      el.addEventListener("mouseleave", function () { tip.hidden = true; });
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

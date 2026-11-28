@@ -1,0 +1,215 @@
+---
+// Scam Call Simulator. Markup only; all game logic lives in src/scripts/game.js.
+import Base from "../../layouts/Base.astro";
+import { SCENARIOS } from "../../data/scenarios.js";
+import "../../styles/game.css";
+---
+<Base
+  title="Scam Call Simulator · Anti-Scam Generation"
+  description="Telepon penipu dari modus nyata. Tandai red flag, ambil keputusan di bawah tekanan, dan selamatkan saldomu."
+  fonts="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+>
+<div class="shell">
+  <aside class="side" aria-label="Panduan bermain">
+    <a class="back" href="../">Kembali ke beranda</a>
+    <p class="side-title">Scam Call <span>Simulator</span></p>
+    <p><span class="n-sc">{SCENARIOS.length}</span> telepon dari modus penipuan yang paling sering dilaporkan. Kenali taktik tekanannya sebelum kamu mengalaminya sendiri.</p>
+    <dl class="legend">
+      <div><dt><svg width="18" height="18" aria-hidden="true"><use href="#flag"/></svg></dt><dd>Tandai kalimat mencurigakan: <strong>+10</strong>. Asal tandai: <strong>−5</strong>.</dd></div>
+      <div><dt class="t-bar" aria-hidden="true"></dt><dd>Bar kuning muncul saat penipu mendesak. Jawab tepat lebih cepat untuk bonus.</dd></div>
+      <div><dt class="t-safe" aria-hidden="true"></dt><dd>Keluar dengan aman: <strong>+50</strong> dan saldomu terselamatkan.</dd></div>
+      <div><dt class="t-help" aria-hidden="true">?</dt><dd>Bingung? <strong>Tanya Pak Hudi</strong> sekali per telepon, biayanya −10.</dd></div>
+      <div><dt class="t-clock" aria-hidden="true">12</dt><dd>Tertipu? Susun langkah lapor bersama Pak Farid sebelum golden time 12 jam habis.</dd></div>
+    </dl>
+    <div class="facil" id="facil">
+      <p class="facil-t">Panduan fasilitator</p>
+      <ol>
+        <li>Bacakan kalimat penipu dengan suara keras, atau nyalakan "Suara penelepon".</li>
+        <li>Minta peserta berteriak <strong>"Red flag!"</strong> saat mendengar kalimat mencurigakan, lalu ketuk benderanya.</li>
+        <li>Saat pilihan muncul, minta peserta voting <strong>A, B, atau C</strong> dengan angkat tangan. Pilih suara terbanyak.</li>
+        <li>Setelah telepon selesai, bahas pelajaran dari Pak Farid bersama-sama.</li>
+      </ol>
+      <p class="facil-n">Di mode kelas, timer dimatikan supaya ada waktu diskusi.</p>
+    </div>
+    <div class="guides" id="sideGuides"></div>
+    <p class="side-note">Ilustrasi penelepon masih sementara. Gambar karakter final sedang dibuat.</p>
+  </aside>
+
+  <div class="stage">
+  <!-- Decorative guides flanking the phone (background cut out on-device from the *-full.jpg art) -->
+  <img class="flank flank-l" src="../assets/char/hudiyanto-cut.webp" width="446" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="flank flank-r" src="../assets/char/farid-cut.webp" width="433" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <main class="device">
+    <div class="screen" id="screen">
+
+      <!-- TITLE -->
+      <section class="view light on" id="v-title" aria-labelledby="t1">
+        <div class="statusbar"><span>09:41</span><span>4G</span></div>
+        <div class="title-wrap">
+          <div class="host">
+            <img src="../assets/char/hudiyanto-full.jpg" width="900" height="1341" alt="Ilustrasi Pak Hudiyanto memegang mikrofon" fetchpriority="high">
+          </div>
+          <p class="event-bar" id="eventBar" hidden>Acara <b id="eventCode"></b> · skormu masuk papan ranking</p>
+          <h1 id="t1">Scam Call <span>Simulator</span></h1>
+          <p class="speech"><strong>Pak Hudiyanto:</strong> Hari ini HP-mu akan berdering <span class="n-sc">{SCENARIOS.length}</span> kali. Semua penelepon ingin satu hal: kamu panik lalu transfer. Saya dan Pak Farid akan mendampingimu.</p>
+          <button class="btn btn-red" id="btnStart" type="button">Angkat telepon pertama</button>
+          <button class="btn" id="btnHub" type="button">Pilih telepon sendiri</button>
+          <div class="toggles">
+            <button class="tg" id="tgSound" type="button" aria-pressed="true">Nada dering: nyala</button>
+            <button class="tg" id="tgVoice" type="button" aria-pressed="true">Suara penelepon: nyala</button>
+            <button class="tg" id="tgText" type="button" aria-pressed="false">Teks besar: mati</button>
+            <button class="tg" id="tgKelas" type="button" aria-pressed="false">Mode kelas (proyektor): mati</button>
+            <button class="tg" id="tgMotion" type="button" aria-pressed="false" hidden>Animasi penuh: mati</button>
+          </div>
+          <p class="motion-note" id="motionNote" hidden>HP-mu sedang mengurangi animasi, jadi gerakan di game dibuat lebih lembut. Nyalakan "Animasi penuh" kalau ingin efek lengkap.</p>
+          <p class="best" id="best"></p>
+        </div>
+      </section>
+
+      <!-- BRIEF -->
+      <section class="view light" id="v-brief" aria-labelledby="t2">
+        <div class="statusbar"><span>09:41</span><span>4G</span></div>
+        <div class="pad grow">
+          <h2 id="t2">Cara main</h2>
+          <ol class="how">
+            <li><span class="n">1</span><span><strong>Angkat dan dengarkan.</strong> Skenarionya fiktif, tapi modusnya diambil dari laporan nyata.</span></li>
+            <li><span class="n">2</span><span><strong>Tandai red flag.</strong> Ketuk bendera di samping kalimat yang mencurigakan. Tepat +10, asal tebak −5.</span></li>
+            <li><span class="n">3</span><span><strong>Jawab di bawah tekanan.</strong> Saat bar kuning muncul, waktumu terbatas. Lebih cepat, bonus lebih besar.</span></li>
+            <li><span class="n">4</span><span><strong>Selamatkan saldo.</strong> Pilihanmu menentukan apakah uangmu tetap aman.</span></li>
+          </ol>
+          <div class="join" id="joinBox" hidden>
+            <label for="nameInp">Nama panggilan <span>(tampil di layar proyektor)</span></label>
+            <input id="nameInp" type="text" maxlength="24" autocomplete="nickname" placeholder="Contoh: Dimas" aria-describedby="nameHelp nameErr">
+            <p class="join-help" id="nameHelp">Pakai nama panggilan saja. Jangan isi nomor HP atau data pribadi lain.</p>
+            <p class="join-err" id="nameErr" role="alert" hidden>Isi nama panggilan dulu supaya skormu bisa masuk ranking.</p>
+            <label for="teamInp">Tim atau instansi <span>(opsional)</span></label>
+            <input id="teamInp" type="text" maxlength="32" autocomplete="organization" placeholder="Contoh: Bidang Ekonomi Kreatif">
+          </div>
+          <div class="age">
+            <label for="ageSel">Umur kamu <span>(opsional; bahasa penjelasan menyesuaikan, data tetap anonim)</span></label>
+            <select id="ageSel">
+              <option value="">Tidak ingin menyebutkan</option>
+              <option value="<18">Di bawah 18</option>
+              <option value="18-25">18–25</option>
+              <option value="26-35">26–35</option>
+              <option value="36-50">36–50</option>
+              <option value=">50">Di atas 50</option>
+            </select>
+            <p class="age-note" id="ageNote" role="status" hidden></p>
+          </div>
+          <button class="btn btn-red" id="btnGo" type="button">Oke, angkat sekarang</button>
+        </div>
+      </section>
+
+      <!-- HUB -->
+      <section class="view light" id="v-hub" aria-labelledby="t3">
+        <div class="statusbar"><span>09:41</span><span>4G</span></div>
+        <div class="hub">
+          <div class="hub-top">
+            <h2 id="t3">Riwayat panggilan</h2>
+            <span class="chip-score" id="hubScore">0 poin</span>
+          </div>
+          <div class="greet" id="hubGreet"></div>
+          <div class="meter">
+            <div class="meter-lbl"><span>Saldo terselamatkan</span><strong id="savedTxt">Rp0</strong></div>
+            <div class="meter-bar"><i id="savedBar"></i></div>
+            <p class="meter-sub" id="savedSub">Belum ada telepon yang kamu angkat. Pilih satu di bawah.</p>
+          </div>
+          <ul class="calls" id="calls"></ul>
+          <button class="btn btn-red" id="btnReport" type="button" disabled>Selesaikan semua telepon untuk membuka rapor</button>
+          <button class="link-btn" id="btnHome" type="button">Kembali ke layar awal</button>
+        </div>
+      </section>
+
+      <!-- INCOMING -->
+      <section class="view" id="v-incoming" aria-labelledby="inName">
+        <div class="statusbar"><span>09:41</span><span>4G</span></div>
+        <div class="incoming">
+          <div class="progress" id="progress" aria-hidden="true"></div>
+          <p class="lbl">Panggilan masuk</p>
+          <h2 class="nm" id="inName"></h2>
+          <p class="num" id="inNum"></p>
+          <p class="tag" id="inTag"></p>
+          <div class="ring-av" id="inAv"></div>
+          <p class="ctx" id="inCtx"></p>
+          <div class="callbtns">
+            <button class="cb dec" id="btnDecline" type="button"><span aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Tolak</button>
+            <button class="cb acc" id="btnAccept" type="button"><span aria-hidden="true"><svg width="26" height="26"><use href="#phone"/></svg></span>Angkat</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALL -->
+      <section class="view" id="v-call" aria-labelledby="callName">
+        <div class="statusbar"><span id="clock">00:00</span><span>4G</span></div>
+        <div class="callhead">
+          <div id="callAv"></div>
+          <div class="meta"><h2 class="n" id="callName"></h2><p class="t" id="callRole"></p></div>
+          <div class="score-chip" id="scoreChip" aria-live="polite">0</div>
+        </div>
+        <div class="pressure" id="pressure" hidden><i id="pressureBar"></i></div>
+        <p class="hint">Ketuk <svg width="14" height="14" aria-hidden="true"><use href="#flag"/></svg> pada kalimat yang mencurigakan</p>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="helpbar" id="helpbar" hidden>
+          <button class="help-btn" id="btnHint" type="button"><span id="hintAv"></span><span id="hintLbl">Tanya Pak Hudi <small>−10 poin, sekali per telepon</small></span></button>
+        </div>
+        <div class="choices" id="choices"></div>
+      </section>
+
+      <!-- REPORT MINI-GAME (after being scammed) -->
+      <section class="view light" id="v-report" aria-labelledby="repTitle">
+        <div class="statusbar"><span>09:41</span><span>4G</span></div>
+        <div class="report">
+          <div class="rep-head">
+            <div id="repAv"></div>
+            <div><h2 id="repTitle">Simulasi lapor</h2><p class="rep-who">bersama Pak Farid Falatehan</p></div>
+          </div>
+          <p class="rep-say" id="repSay"></p>
+          <div class="golden" aria-live="polite">
+            <span>Sisa golden time</span>
+            <strong id="repClock">12 jam</strong>
+            <div class="golden-bar"><i id="repBar"></i></div>
+          </div>
+          <ol class="slots" id="repSlots" aria-label="Urutan langkah yang sudah kamu pilih">
+            <li class="slot">Langkah 1</li><li class="slot">Langkah 2</li><li class="slot">Langkah 3</li>
+          </ol>
+          <p class="rep-ask" id="repAsk">Ketuk langkah yang harus dilakukan lebih dulu:</p>
+          <div class="rep-opts" id="repOpts"></div>
+          <div id="repEnd"></div>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="view light" id="v-result" aria-labelledby="rTitle">
+        <div class="statusbar"><span>09:41</span><span>4G</span></div>
+        <div class="result" id="resultBody"></div>
+      </section>
+
+      <!-- FINAL -->
+      <section class="view yellow" id="v-final" aria-labelledby="fTitle">
+        <div class="statusbar"><span>09:41</span><span>4G</span></div>
+        <div class="final" id="finalBody"></div>
+      </section>
+
+      <!-- ERROR -->
+      <section class="view light" id="v-error" aria-labelledby="eTitle">
+        <div class="pad grow center-v">
+          <h2 id="eTitle">Simulator gagal dimuat</h2>
+          <p>Data skenario tidak ditemukan. Muat ulang halaman, atau kembali ke beranda.</p>
+          <a class="btn" href="../">Kembali ke beranda</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 3.5h12.5l-2.6 4.5 2.6 4.5H6z" style="fill: var(--flag-fill, #D62839)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+</svg>
+  <script>
+    import "../../scripts/game-entry.js";
+  </script>
+</Base>

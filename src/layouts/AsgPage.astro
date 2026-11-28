@@ -1,0 +1,44 @@
+---
+// Shell for every Anti-Scam Generation page: header, optional page heading, footer, shared scripts.
+import Base from "./Base.astro";
+import IconSprite from "../components/IconSprite.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { ASG } from "../data/asg-nav.js";
+import "../styles/landing.css";
+interface Props {
+  title: string;          // <title>
+  description?: string;
+  current?: string;       // nav key shown as active
+  heading?: string;       // page H1 (sub-pages); the landing has its own hero
+  intro?: string;
+}
+const { title, description, current = "", heading, intro } = Astro.props;
+---
+<Base
+  icon="asg"
+  title={title}
+  description={description}
+  fonts="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+>
+  <a class="skip" href="#konten">Langsung ke konten</a>
+  <IconSprite />
+  <SiteHeader current={current} />
+  <main id="konten">
+    {heading && (
+      <header class="page-head">
+        <div class="wrap">
+          <p class="crumb"><a href={ASG}>Anti-Scam Generation</a> / {heading}</p>
+          <h1>{heading}</h1>
+          {intro && <p class="page-intro">{intro}</p>}
+        </div>
+      </header>
+    )}
+    <slot />
+  </main>
+  <SiteFooter />
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script>
+    import "../scripts/landing.js";
+  </script>
+</Base>

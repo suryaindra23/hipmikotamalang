@@ -1,0 +1,60 @@
+---
+import HipmiPage from "../layouts/HipmiPage.astro";
+import { FOCUS, LEADERS, LEADERS_NOTE, BIDANG } from "../data/hipmi.js";
+---
+<HipmiPage title="Tentang · HIPMI Kota Malang" description="Mengenal HIPMI Kota Malang: arah organisasi, fokus, dan struktur kepengurusan." current="tentang" heading="Tentang HIPMI Kota Malang" intro="Ruang pertemuan pengusaha muda: arah bersama, empat fokus, dan kepengurusan.">
+    <!-- ABOUT -->
+    <section id="tentang" aria-labelledby="tentangJudul">
+      <div class="wrap about">
+        <div class="reveal">
+          <p class="eyebrow">Mengenal HIPMI</p>
+          <h2 id="tentangJudul">Ruang untuk<br />pengusaha muda.</h2>
+          <p class="meta">01 / TENTANG ORGANISASI</p>
+        </div>
+        <div class="txt reveal">
+          <p class="big">Usaha boleh berbeda.<br />Semangat bertumbuh tetap sama.</p>
+          <p>HIPMI Kota Malang menjadi ruang pertemuan pengusaha muda untuk saling mengenal, berbagi pengalaman, dan membangun kolaborasi lintas sektor.</p>
+          <p>Dari usaha yang baru dirintis hingga bisnis yang sedang berkembang, setiap perjalanan membuka kesempatan untuk saling menguatkan.</p>
+          <div class="dir-box">
+            <p class="eyebrow">Arah bersama</p>
+            <p>Menghubungkan potensi pengusaha muda dengan pengetahuan, jejaring, dan peluang yang relevan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOCUS -->
+    <section class="focus" aria-labelledby="fokusJudul">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><h2 id="fokusJudul">HIPMI dalam langkah.</h2><p class="lede">Empat fokus untuk bertumbuh bersama.</p></div>
+          <a href="#pengurus" class="btn btn-line">Kenali Kepengurusan</a>
+        </div>
+        <div class="focus-grid reveal">
+          {FOCUS.map((f) => <div><h3>{f.k}</h3><b>{f.t}</b><p>{f.d}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section class="pale" id="pengurus" aria-labelledby="pengurusJudul">
+      <div class="wrap">
+        <div class="sec-head reveal"><div><h2 id="pengurusJudul">Struktur Kepengurusan.</h2><p class="lede">{LEADERS_NOTE}</p></div><p class="lede">BPC HIPMI Kota Malang</p></div>
+        <div class="leaders reveal">
+          {LEADERS.map((l) => <div class="leader"><p class="r">{l.role}</p><p class="n">{l.name}</p></div>)}
+        </div>
+        <div class="bidang-toggle reveal">
+          <p><b>{BIDANG.length - 2} bidang + Dewan Pembina &amp; Dewan Kehormatan</b><span>{BIDANG.reduce((a, [, n]) => a + n, 0)} jabatan di seluruh struktur</span></p>
+          <button type="button" class="btn btn-line btn-sm" id="bidangToggle" aria-expanded="false" aria-controls="bidangList">Lihat semua bidang</button>
+        </div>
+        <div class="bidang" id="bidangList" hidden>
+          {BIDANG.map(([t, n]) => (
+            <details>
+              <summary><span>{t}<small>{n} jabatan</small></span></summary>
+              <p>Daftar nama pengurus bidang ini akan ditampilkan setelah SK resmi terbit.</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+</HipmiPage>
